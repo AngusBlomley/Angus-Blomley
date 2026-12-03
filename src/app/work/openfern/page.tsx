@@ -5,6 +5,7 @@ import {
   ProjectImage,
   TechIcons,
 } from "@/components/work/ProjectPage";
+import { OpenFernFlow } from "@/components/work/OpenFernFlow";
 
 export default function OpenFern() {
   return (
@@ -31,6 +32,12 @@ export default function OpenFern() {
                 portfolio and services with modern design and smooth animations.
               </p>
             </ProjectSection>
+
+          <ProjectSection title="Simplified Data Flow">
+            <div className="max-w-3xl mx-auto my-10">
+              <OpenFernFlow />
+            </div>
+          </ProjectSection>
 
             <ProjectSection title="Challenges & Solutions">
               <ul className="list-disc list-inside space-y-1">

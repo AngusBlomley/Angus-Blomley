@@ -5,6 +5,7 @@ import {
   ProjectVideo,
   TechIcons,
 } from "@/components/work/ProjectPage";
+import { StringBoxFlow } from "@/components/work/StringBoxFlow";
 
 export default function StringBox() {
   return (
@@ -25,6 +26,12 @@ export default function StringBox() {
               their racquets, and receive them back freshly strung with
               high-quality strings.
             </p>
+          </ProjectSection>
+
+          <ProjectSection title="Simplified Data Flow">
+            <div className="max-w-3xl mx-auto my-10">
+              <StringBoxFlow />
+            </div>
           </ProjectSection>
 
           <ProjectSection title="Technical Details">

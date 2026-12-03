@@ -31,8 +31,8 @@ export default function Vocabo() {
               </p>
             </ProjectSection>
 
-      <ProjectSection title="How The Data Flows">
-        <div className="max-w-2xl mx-auto mt-5">
+      <ProjectSection title="Simplified Data Flow">
+        <div className="max-w-3xl mx-auto my-10">
           <VocaboFlow />
         </div>
       </ProjectSection>

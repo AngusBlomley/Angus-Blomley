@@ -5,6 +5,7 @@ import {
   ProjectVideo,
   TechIcons,
 } from "@/components/work/ProjectPage";
+import { MeetlyFlow } from "@/components/work/MeetlyFlow";
 
 export default function Meetly() {
   return (
@@ -24,6 +25,12 @@ export default function Meetly() {
                 find a mutually convenient public transport location.
               </p>
             </ProjectSection>
+
+          <ProjectSection title="Simplified Data Flow">
+            <div className="max-w-3xl mx-auto my-10">
+              <MeetlyFlow />
+            </div>
+          </ProjectSection>
 
             <ProjectSection title="Technical Overview">
               <p className="mb-4">

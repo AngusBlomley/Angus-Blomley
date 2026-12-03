@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import type { IconType } from "react-icons";
 import {
   FaChrome,
   FaExternalLinkAlt,
@@ -144,19 +145,39 @@ export function ProjectImage({
   );
 }
 
-export function TechIcons({ icons }: { icons: { src: string; alt: string }[] }) {
+export interface TechIcon {
+  alt: string;
+  /** An image in /public, or else an icon component with its brand colour. */
+  src?: string;
+  icon?: IconType;
+  color?: string;
+}
+
+export function TechIcons({ icons }: { icons: TechIcon[] }) {
   return (
     <div className="flex flex-wrap gap-4 items-center">
-      {icons.map((icon) => (
-        <Image
-          key={icon.src}
-          src={icon.src}
-          alt={icon.alt}
-          width={40}
-          height={40}
-          className="rounded-lg object-contain"
-        />
-      ))}
+      {icons.map(({ alt, src, icon: Icon, color }) =>
+        src ? (
+          <Image
+            key={alt}
+            src={src}
+            alt={alt}
+            width={40}
+            height={40}
+            className="rounded-lg object-contain"
+          />
+        ) : Icon ? (
+          <span
+            key={alt}
+            role="img"
+            aria-label={alt}
+            title={alt}
+            className="flex h-10 w-10 items-center justify-center rounded-lg bg-white shadow-sm"
+          >
+            <Icon size={26} color={color} aria-hidden="true" />
+          </span>
+        ) : null
+      )}
     </div>
   );
 }

@@ -9,8 +9,8 @@ const sources = [60, 104, 148, 192, 236].map((y, i) => ({
 }));
 const TO_MODELS = "M 238 148 L 322 148";
 const TO_SITE = "M 398 148 L 482 148";
-const WATCH = "M 200 236 L 200 306 L 248 306";
-const REPAIR = "M 312 306 L 360 306 L 360 238";
+const WATCH = "M 200 242 L 200 300 L 248 300";
+const REPAIR = "M 312 300 L 360 300 L 360 244";
 
 /** Oxford Compass's pipeline, at a high level. */
 export function OxfordCompassFlow() {
@@ -26,7 +26,7 @@ export function OxfordCompassFlow() {
 
       <g fill="currentColor" fillOpacity="0.6">
         {sources.map((s) => (
-          <rect key={s.y} x="36" y={s.y - 10} width="26" height="20" />
+          <rect key={s.y} x="36" y={s.y - 10} width="26" height="20" rx="4" />
         ))}
       </g>
       <FlowLabel x={36} y={282} anchor="start">Hundreds of</FlowLabel>
@@ -35,7 +35,7 @@ export function OxfordCompassFlow() {
       <FlowNode x={200} y={148} icon={FaDownload} label="Collection" sub="automated" />
       <FlowNode x={360} y={148} icon={FaMicrochip} label="Specialised models" sub="one per job" accent />
       <FlowNode x={520} y={148} icon={FaRegCalendarAlt} label="Events site" sub="oxfordcompass.org" />
-      <FlowNode x={280} y={306} r={30} icon={FaRobot} label="AI agents" sub="monitor and repair" />
+      <FlowNode x={280} y={300} r={30} icon={FaRobot} label="AI agents" sub="monitor and repair" />
 
       {sources.map((s) => (
         <Packet key={s.y} loop={LOOP} path={s.path} from={s.start} to={s.start + 1.5} />

@@ -3,36 +3,43 @@ import type { IconType } from "react-icons";
 
 /**
  * Building blocks for the looping data-flow diagrams. Each diagram is an SVG
- * on a 640 x 380 canvas: square nodes joined by right-angled wires, with
+ * on a 640 x 380 canvas: soft-cornered square nodes joined by right-angled wires, with
  * packets that travel the wires in turn. The motion is plain SVG animation,
  * so the diagrams need no JavaScript, and the packets are hidden for
  * visitors who ask for reduced motion.
  */
 
 const ACCENT = "fill-indigo-500 dark:fill-indigo-400";
+/** The corner radius of nodes, in canvas units. */
+export const CORNER = 6;
 const MONO = "var(--font-ibm-plex-mono), ui-monospace, monospace";
 
 export function FlowPanel({
   label,
   boxed = false,
+  band,
   children,
 }: {
   /** What the diagram says, for screen readers. */
   label: string;
   /** Draw it in a panel, to sit beside screenshots of the same size. */
   boxed?: boolean;
+  /** For a diagram that only uses part of the canvas: the top and height of the band to show. */
+  band?: [top: number, height: number];
   children: ReactNode;
 }) {
+  const [top, height] = band ?? [-16, 412];
   return (
     <div
-      className={`w-full aspect-[16/9.5] ${
+      style={{ aspectRatio: `688 / ${height}` }}
+      className={`w-full ${
         boxed
           ? "rounded-lg shadow-xl bg-gray-100 dark:bg-white/5 border border-black/5 dark:border-white/10 overflow-hidden"
           : ""
       }`}
     >
       <svg
-        viewBox="0 0 640 380"
+        viewBox={`-24 ${top} 688 ${height}`}
         className="w-full h-full text-theme-text-light dark:text-theme-text-dark"
         role="img"
         aria-label={label}
@@ -66,6 +73,7 @@ export function Wire({ d, faint = false }: { d: string; faint?: boolean }) {
       stroke="currentColor"
       strokeOpacity={faint ? 0.2 : 0.4}
       strokeWidth="1.5"
+      strokeLinejoin="round"
       strokeDasharray={faint ? "3 5" : undefined}
       markerEnd={faint ? undefined : "url(#flow-arrow)"}
     />
@@ -98,6 +106,7 @@ export function Packet({
       y="-4.5"
       width="9"
       height="9"
+      rx="2"
       opacity="0"
       className={`${ACCENT} motion-reduce:hidden`}
     >
@@ -148,17 +157,18 @@ export function FlowNode({
   const size = Math.round(r * 0.9);
   const below = side === "below";
   const tx = below ? x : x + r + 12;
-  const ty = below ? y + r + 21 : sub ? y - 2 : y + 5;
+  const ty = below ? y + r + 26 : sub ? y - 3 : y + 5;
   return (
     <g fill="currentColor" opacity={muted ? 0.45 : 1}>
       {accent ? (
-        <rect x={x - r} y={y - r} width={r * 2} height={r * 2} className={ACCENT} />
+        <rect x={x - r} y={y - r} width={r * 2} height={r * 2} rx={CORNER} className={ACCENT} />
       ) : (
         <rect
           x={x - r}
           y={y - r}
           width={r * 2}
           height={r * 2}
+          rx={CORNER}
           fillOpacity="0.05"
           stroke="currentColor"
           strokeOpacity="0.7"
@@ -178,7 +188,7 @@ export function FlowNode({
       {sub && (
         <text
           x={tx}
-          y={ty + 17}
+          y={ty + 19}
           textAnchor={below ? "middle" : "start"}
           fontSize="11.5"
           fillOpacity="0.6"

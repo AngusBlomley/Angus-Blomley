@@ -1,5 +1,6 @@
 /* eslint-disable react/no-unescaped-entities */
 import Image from "next/image";
+import { BeFirstFlow } from "@/components/work/BeFirstFlow";
 
 const BeFirst = () => {
   return (
@@ -33,6 +34,11 @@ const BeFirst = () => {
               <span> Learn more about the Barking Heritage Project</span>
             </a>
           </p>
+
+          <h2 className="text-2xl font-semibold mt-10">Simplified Data Flow</h2>
+          <div className="max-w-3xl mx-auto my-10">
+            <BeFirstFlow />
+          </div>
 
           <div className="grid grid-cols-3 border-b border-opacity-10 border-gray-100 max-2xl:col-span-2 max-lg:grid-cols-1">
             <section className="pb-8 pt-8 pr-8 border-b border-opacity-10 border-gray-100 col-span-3 max-2xl:col-span-1">

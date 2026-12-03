@@ -52,14 +52,14 @@ export function FieldAppPanel() {
       <FlowNode x={90} y={190} icon={FaBuilding} label="Office" side="right" />
 
       <g fill="currentColor">
-        <rect x="280" y="112" width="96" height="156" fillOpacity="0.05" stroke="currentColor" strokeOpacity="0.7" strokeWidth="1.5" />
-        <g fillOpacity="0.35">
+        <rect x="280" y="112" width="96" height="156" rx="8" fillOpacity="0.05" stroke="currentColor" strokeOpacity="0.7" strokeWidth="1.5" />
+        <g fillOpacity="0.35" rx="3">
           <rect x="296" y="134" width="64" height="7" />
           <rect x="296" y="156" width="44" height="7" />
           <rect x="296" y="178" width="56" height="7" />
           <rect x="296" y="200" width="38" height="7" />
         </g>
-        <rect x="296" y="230" width="64" height="20" className="fill-indigo-500 dark:fill-indigo-400" />
+        <rect x="296" y="230" width="64" height="20" rx="4" className="fill-indigo-500 dark:fill-indigo-400" />
         <text x="316" y="292" fontSize="13" fontWeight="600">Tablet on site</text>
       </g>
 

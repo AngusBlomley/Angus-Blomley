@@ -3,7 +3,9 @@ import {
   ProjectPage,
   ProjectSection,
   ProjectImage,
+  TechIcons,
 } from "@/components/work/ProjectPage";
+import { SiOnnx, SiVite, SiWebassembly } from "react-icons/si";
 import { ServalFlow } from "@/components/work/ServalFlow";
 
 export default function Serval() {
@@ -26,8 +28,8 @@ export default function Serval() {
             </p>
           </ProjectSection>
 
-      <ProjectSection title="How The Data Flows">
-        <div className="max-w-2xl mx-auto mt-5">
+      <ProjectSection title="Simplified Data Flow">
+        <div className="max-w-3xl mx-auto my-10">
           <ServalFlow />
         </div>
       </ProjectSection>
@@ -45,6 +47,22 @@ export default function Serval() {
             <p>
               Everything: product decisions, the extension, the website, analytics, search indexing and the store listings. I built it with agentic workflows in Claude Code, and tested candidate language detectors on real video audio before choosing one.
             </p>
+
+            <div className="mt-6">
+              <h3 className="text-lg sm:text-xl font-semibold mb-2">
+                Technologies Used
+              </h3>
+              <TechIcons
+                icons={[
+                  { src: "/images/icons/react.webp", alt: "React" },
+                  { src: "/images/icons/typescript.png", alt: "TypeScript" },
+                  { icon: SiVite, color: "#646CFF", alt: "Vite" },
+                  { icon: SiOnnx, color: "#005CED", alt: "ONNX Runtime" },
+                  { icon: SiWebassembly, color: "#654FF0", alt: "WebAssembly" },
+                  { src: "/images/icons/claude.png", alt: "Claude Code" },
+                ]}
+              />
+            </div>
           </ProjectSection>
     </ProjectPage>
   );

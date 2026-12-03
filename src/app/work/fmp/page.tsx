@@ -4,6 +4,7 @@ import {
   ProjectSection,
   TechIcons,
 } from "@/components/work/ProjectPage";
+import { TrackerFlow } from "@/components/work/TrackerFlow";
 import { ImageCarousel } from "@/components/work/ImageCarousel";
 
 export default function FMP() {
@@ -31,6 +32,12 @@ export default function FMP() {
               processing and calculations, and a camera for capturing real-time
               celestial observations.
             </p>
+          </ProjectSection>
+
+          <ProjectSection title="Simplified Data Flow">
+            <div className="max-w-3xl mx-auto my-10">
+              <TrackerFlow />
+            </div>
           </ProjectSection>
 
           <ProjectSection title="Technical Overview">
