@@ -145,8 +145,8 @@ function HomePage() {
               <Image
                 src="/images/index/hero.jpg"
                 alt="Angus Blomley"
-                width={760}
-                height={760}
+                width={1080}
+                height={1078}
                 priority
                 className="rounded-2xl shadow-xl object-cover w-[420px] h-[420px] max-xl:w-[360px] max-xl:h-[360px] max-sm:w-64 max-sm:h-64"
               />
