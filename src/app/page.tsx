@@ -147,7 +147,7 @@ function HomePage() {
             <div className="mx-auto max-lg:mt-5 max-lg:mb-5 max-md:row-start-2 overflow-hidden">
               <pre
                 id="text"
-                className="whitespace-pre font-mono text-[10px] leading-[10px] tracking-normal transform-none w-[550px] h-[500px] max-xl:text-[8px] max-xl:leading-[8px] max-xl:w-[480px] max-xl:h-[400px] max-lg:w-[420px] max-lg:h-[400px] max-sm:w-full max-sm:h-[300px] max-lg:text-[7px] max-lg:leading-[7px] max-sm:leading-[5px] max-sm:text-[5px]"
+                className="whitespace-pre font-mono text-[10px] leading-[10px] tracking-normal transform-none w-[500px] h-[500px] max-xl:text-[8px] max-xl:leading-[8px] max-xl:w-[400px] max-xl:h-[400px] max-lg:w-[350px] max-lg:h-[350px] max-sm:w-[250px] max-sm:h-[250px] max-lg:text-[7px] max-lg:leading-[7px] max-sm:leading-[5px] max-sm:text-[5px]"
                 aria-hidden="true"
               >
                 <p className="text-wrap bg-[#121212] text-white">
