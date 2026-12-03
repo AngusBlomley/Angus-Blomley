@@ -4,6 +4,7 @@ import {
   ProjectSection,
   ProjectImage,
 } from "@/components/work/ProjectPage";
+import { ServalFlow } from "@/components/work/ServalFlow";
 
 export default function Serval() {
   return (
@@ -24,6 +25,12 @@ export default function Serval() {
               Serval is my own product: a Chrome and Firefox extension that counts comprehensible input, the hours of a language you actually listened to, instead of the minutes a video was open. It is free, needs no account, and runs on YouTube, Twitch, Netflix and six more sites.
             </p>
           </ProjectSection>
+
+      <ProjectSection title="How The Data Flows">
+        <div className="max-w-2xl mx-auto mt-5">
+          <ServalFlow />
+        </div>
+      </ProjectSection>
 
           <ProjectSection title="How It Works">
             <ul className="list-disc ml-5 space-y-1">

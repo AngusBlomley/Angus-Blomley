@@ -5,6 +5,7 @@ import {
   ProjectVideo,
   TechIcons,
 } from "@/components/work/ProjectPage";
+import { VocaboFlow } from "@/components/work/VocaboFlow";
 
 export default function Vocabo() {
   return (
@@ -29,6 +30,12 @@ export default function Vocabo() {
                 on the user&apos;s custom word bank.
               </p>
             </ProjectSection>
+
+      <ProjectSection title="How The Data Flows">
+        <div className="max-w-2xl mx-auto mt-5">
+          <VocaboFlow />
+        </div>
+      </ProjectSection>
 
             <ProjectSection title="Technical Overview">
               <p className="mb-4">

@@ -1,0 +1,176 @@
+import type { ReactNode } from "react";
+import type { IconType } from "react-icons";
+
+/**
+ * Building blocks for the looping data-flow diagrams. Each diagram is an SVG
+ * on a 640 x 380 canvas: nodes joined by dashed wires, with packets (dots)
+ * that travel the wires in turn. The motion is plain SVG animation, so the
+ * diagrams need no JavaScript, and the packets are hidden for visitors who
+ * ask for reduced motion.
+ */
+
+const ACCENT = "fill-indigo-500 dark:fill-indigo-400";
+
+export function FlowPanel({
+  label,
+  children,
+}: {
+  /** What the diagram says, for screen readers. */
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="w-full aspect-[16/9.5] rounded-lg shadow-xl bg-gray-100 dark:bg-white/5 border border-black/5 dark:border-white/10 overflow-hidden">
+      <svg
+        viewBox="0 0 640 380"
+        className="w-full h-full text-theme-text-light dark:text-theme-text-dark"
+        role="img"
+        aria-label={label}
+        fontSize="15"
+      >
+        {children}
+      </svg>
+    </div>
+  );
+}
+
+/** A dashed line that packets travel along. */
+export function Wire({ d, faint = false }: { d: string; faint?: boolean }) {
+  return (
+    <path
+      d={d}
+      fill="none"
+      stroke="currentColor"
+      strokeOpacity={faint ? 0.12 : 0.25}
+      strokeWidth="2"
+      strokeDasharray="5 6"
+    />
+  );
+}
+
+/**
+ * A dot that travels a path during one slice of the loop (from and to, in
+ * seconds) and is hidden for the rest, so the legs of a journey play in turn.
+ */
+export function Packet({
+  path,
+  from,
+  to,
+  loop,
+}: {
+  path: string;
+  from: number;
+  to: number;
+  /** The length of the whole loop, in seconds. */
+  loop: number;
+}) {
+  const a = from / loop;
+  const b = to / loop;
+  const fade = Math.min(0.02, (b - a) / 4);
+  return (
+    <circle r="5" opacity="0" className={`${ACCENT} motion-reduce:hidden`}>
+      <animateMotion
+        dur={`${loop}s`}
+        repeatCount="indefinite"
+        path={path}
+        calcMode="linear"
+        keyPoints="0;0;1;1"
+        keyTimes={`0;${a};${b};1`}
+      />
+      <animate
+        attributeName="opacity"
+        dur={`${loop}s`}
+        repeatCount="indefinite"
+        values="0;0;1;1;0;0"
+        keyTimes={`0;${a};${a + fade};${b - fade};${b};1`}
+      />
+    </circle>
+  );
+}
+
+/** A round node with an icon, and a label below it or to its right. */
+export function FlowNode({
+  x,
+  y,
+  r = 42,
+  icon: Icon,
+  label,
+  sub,
+  side = "below",
+  accent = false,
+  muted = false,
+}: {
+  x: number;
+  y: number;
+  r?: number;
+  icon: IconType;
+  label: string;
+  /** A second, quieter line under the label. */
+  sub?: string;
+  side?: "below" | "right";
+  /** Fill the node with the accent colour. */
+  accent?: boolean;
+  muted?: boolean;
+}) {
+  const size = Math.round(r * 0.85);
+  const below = side === "below";
+  const tx = below ? x : x + r + 12;
+  const ty = below ? y + r + 24 : sub ? y - 3 : y + 5;
+  return (
+    <g fill="currentColor" opacity={muted ? 0.45 : 1}>
+      {accent ? (
+        <circle cx={x} cy={y} r={r} className={ACCENT} />
+      ) : (
+        <circle
+          cx={x}
+          cy={y}
+          r={r}
+          fillOpacity="0.08"
+          stroke="currentColor"
+          strokeOpacity="0.3"
+          strokeWidth="2"
+        />
+      )}
+      <Icon
+        x={x - size / 2}
+        y={y - size / 2}
+        size={size}
+        color={accent ? "white" : undefined}
+        aria-hidden="true"
+      />
+      <text x={tx} y={ty} textAnchor={below ? "middle" : "start"} fontWeight="600">
+        {label}
+      </text>
+      {sub && (
+        <text
+          x={tx}
+          y={ty + 19}
+          textAnchor={below ? "middle" : "start"}
+          fontSize="13"
+          fillOpacity="0.65"
+        >
+          {sub}
+        </text>
+      )}
+    </g>
+  );
+}
+
+/** A quiet caption, usually naming what travels along a wire. */
+export function FlowLabel({
+  x,
+  y,
+  children,
+  anchor = "middle",
+}: {
+  x: number;
+  y: number;
+  children: ReactNode;
+  anchor?: "start" | "middle" | "end";
+}) {
+  return (
+    <text x={x} y={y} textAnchor={anchor} fill="currentColor" fillOpacity="0.7">
+      {children}
+    </text>
+  );
+}

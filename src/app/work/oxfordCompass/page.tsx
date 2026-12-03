@@ -3,6 +3,7 @@ import {
   ProjectSection,
   ProjectImage,
 } from "@/components/work/ProjectPage";
+import { OxfordCompassFlow } from "@/components/work/OxfordCompassFlow";
 
 export default function OxfordCompass() {
   return (
@@ -26,6 +27,12 @@ export default function OxfordCompass() {
           one place. I worked on it in 2026 as an AI systems engineer at
           Compute and Cultivate, in a two-person team.
         </p>
+      </ProjectSection>
+
+      <ProjectSection title="How The Data Flows">
+        <div className="max-w-2xl mx-auto mt-5">
+          <OxfordCompassFlow />
+        </div>
       </ProjectSection>
 
       <ProjectSection title="What I Did">
