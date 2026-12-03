@@ -16,6 +16,7 @@ import { ContactSection } from "@/components/home/ContactSection";
 import { BrowserWindowHeader } from "@/components/common/BrowserWindowHeader";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { VocaboMiniWebsite } from "@/components/work/VocaboMiniWebsite";
+import { PhoneWireframe } from "@/components/work/PhoneWireframe";
 
 const howIWork = [
   {
@@ -306,10 +307,13 @@ function HomePage() {
 
             {/* 4. Field engineering app (Jan 2025 - Jan 2026) */}
             <motion.div
-              variants={cardVariantsRight}
-              className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12"
+              variants={cardVariantsLeft}
+              className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center"
             >
-              <div className="w-full max-w-3xl mx-auto">
+              <div className="w-full lg:w-7/12">
+                <PhoneWireframe />
+              </div>
+              <div className="w-full lg:w-5/12 lg:pl-4 max-w-xl mt-8 lg:mt-0">
                 <h3 className="text-2xl font-semibold mb-2">
                   React Native Developer
                 </h3>
