@@ -23,16 +23,16 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Angus Blomley - Software Engineer",
+  title: "Angus Blomley · AI Systems Engineer",
   description:
-    "Software engineer specializing in high-performance web and mobile applications. Experienced in React, React Native, and Chrome extensions.",
+    "AI systems engineer building agent pipelines and full-stack products. TypeScript, React, Claude Code, MCP. Available for contract work.",
   keywords:
-    "software engineer, web development, mobile development, React, React Native, Chrome extensions",
+    "AI systems engineer, agentic development, Claude Code, MCP, AI agents, TypeScript, React, Next.js, Chrome extensions, contract developer",
   authors: [{ name: "Angus Blomley" }],
   openGraph: {
-    title: "Angus Blomley - Software Engineer",
+    title: "Angus Blomley · AI Systems Engineer",
     description:
-      "Software engineer specializing in high-performance web and mobile applications",
+      "AI systems engineer building agent pipelines and full-stack products",
     url: "https://www.angusblomley.com",
     siteName: "Angus Blomley Portfolio",
     locale: "en_US",
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Angus Blomley - Software Engineer",
+    title: "Angus Blomley · AI Systems Engineer",
     description:
-      "Software engineer specializing in high-performance web and mobile applications",
+      "AI systems engineer building agent pipelines and full-stack products",
   },
   robots: {
     index: true,
@@ -54,9 +54,6 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  verification: {
-    google: "your-google-site-verification",
   },
 };
 

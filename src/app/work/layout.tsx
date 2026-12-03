@@ -10,6 +10,8 @@ interface Project {
 }
 
 const projects: Project[] = [
+  { slug: "serval", title: "Serval" },
+  { slug: "oxfordCompass", title: "Oxford Compass" },
   { slug: "vocabo", title: "Vocabo" },
   { slug: "openfern", title: "Open Fern Studio" },
   { slug: "stringBox", title: "String Box" },

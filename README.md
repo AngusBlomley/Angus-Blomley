@@ -1,23 +1,23 @@
 # Angus Blomley - Portfolio
 
-My personal portfolio website showcasing my work as a React/React Native Front End Developer.
+My personal site. I am an AI systems engineer: I build agent pipelines and the full-stack products around them.
 
 🔗 **Live Site:** [angusblomley.com](https://www.angusblomley.com)
 
 ## About
 
-This portfolio features my professional experience, projects, and technical skills. Built with modern web technologies to demonstrate my expertise in front-end development.
+The site covers my experience, selected work and how I work.
 
-## Featured Projects
+## Featured Work
 
-- **Vocabo** - Chrome extension for language learning
-- **String Box** - E-commerce platform for racket stringing services
+- **Serval** - Browser extension that counts comprehensible input, with on-device language detection
+- **Oxford Compass** - Local events aggregator (Compute and Cultivate)
+- **Vocabo** - Chrome extension for vocabulary learning
 - **Open Fern Studio** - Business website for a social media marketing agency
-- **Final Major Project** - Celestial object tracking system with Arduino and Raspberry Pi
 
 ## Tech Stack
 
-- **Framework:** Next.js 14 with App Router
+- **Framework:** Next.js 15 with App Router
 - **Styling:** Tailwind CSS
 - **Fonts:** Inter & IBM Plex Mono (Google Fonts)
 - **Icons:** Font Awesome, React Icons

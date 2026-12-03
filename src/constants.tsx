@@ -56,25 +56,12 @@ export const sectionsDataConstants: SectionConstant[] = [
     id: "work",
     name: "Work",
     iconIdentifier: "FaBriefcase",
-    link: "/work/vocabo",
+    link: "/work/serval",
     subLinks: [
+      { name: "Serval", link: "/work/serval" },
+      { name: "Oxford Compass", link: "/work/oxfordCompass" },
       { name: "Vocabo", link: "/work/vocabo" },
       { name: "Open Fern Studio", link: "/work/openfern" },
-      { name: "Be First", link: "/work/beFirst" },
-    ],
-  },
-  {
-    id: "projects",
-    name: "Projects",
-    iconIdentifier: "FaCode",
-    link: "/work/stringBox",
-    subLinks: [
-      { name: "String Box", link: "/work/stringBox" },
-      {
-        name: "Final Major Project",
-        link: "/work/fmp",
-      },
-      { name: "Meetly", link: "/work/meetly" },
     ],
   },
   {
@@ -106,23 +93,18 @@ export const workLinksData =
       ariaLabel: `View project details about ${link.name}`,
     })) || [];
 
-// Derive projectLinksData from sectionsDataConstants to maintain single source of truth
-export const projectLinksData =
-  sectionsDataConstants
-    .find((s) => s.id === "projects")
-    ?.subLinks?.map((link) => ({
-      href: link.link,
-      text: link.name,
-      ariaLabel: `View project details about ${link.name}`,
-    })) || [];
+// Older projects: kept as pages, linked from one line on the home page
+export const earlierWorkLinksData = [
+  { href: "/work/stringBox", text: "String Box" },
+  { href: "/work/fmp", text: "Final Major Project" },
+  { href: "/work/meetly", text: "Meetly" },
+  { href: "/work/beFirst", text: "Be First" },
+].map((link) => ({
+  ...link,
+  ariaLabel: `View project details about ${link.text}`,
+}));
 
 export const profileLinksData = [
-  {
-    href: "https://www.codecademy.com/users/AngusBlomley/achievements",
-    text: "Codecademy",
-    ariaLabel: "Visit my Codecademy profile (opens in a new tab)",
-    type: "external",
-  },
   {
     href: "https://github.com/AngusBlomley",
     text: "GitHub",

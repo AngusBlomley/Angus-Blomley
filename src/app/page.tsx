@@ -8,7 +8,7 @@ import Image from "next/image";
 import {
   ascii,
   workLinksData,
-  projectLinksData,
+  earlierWorkLinksData,
   profileLinksData,
 } from "../constants";
 import Button from "@/components/common/Button";
@@ -19,17 +19,40 @@ import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { useAsciiAnimation } from "@/hooks/useAsciiAnimation";
 import { VocaboMiniWebsite } from "@/components/work/VocaboMiniWebsite";
 
+const howIWork = [
+  {
+    title: "Agents in parallel",
+    text: "Claude Code every day, with several agents working at once across separate checkouts of the same project.",
+  },
+  {
+    title: "Real data first",
+    text: "MCP servers for analytics, search and database data, so agents read what is actually happening before they decide.",
+  },
+  {
+    title: "Guardrails in code",
+    text: "Hooks that block risky actions, and tests that must fail if a bug comes back.",
+  },
+  {
+    title: "My own tooling",
+    text: "A background browser that agents drive without interrupting me, and local models running on my own hardware.",
+  },
+];
+
 function HomePage() {
   // Custom hooks
   const { showScrollTop, scrollToTop } = useScrollToTop();
   const displayedText = useAsciiAnimation(ascii);
 
   const [chromeUsers, setChromeUsers] = useState<number | null>(null);
+  const [chromeRating, setChromeRating] = useState<number | null>(null);
 
   useEffect(() => {
     fetch("/api/chrome-stats")
       .then((res) => res.json())
-      .then((data) => setChromeUsers(data.users))
+      .then((data) => {
+        setChromeUsers(data.users);
+        setChromeRating(data.rating);
+      })
       .catch(() => {});
   }, []);
 
@@ -81,24 +104,20 @@ function HomePage() {
                 Angus Blomley
               </h1>
               <h2 className="w-full mb-4 text-lg md:text-lg opacity-80">
-                React / React Native Developer
+                AI Systems Engineer
               </h2>
+              <p className="mb-6 max-w-sm text-[0.95em] opacity-80">
+                I build agent pipelines and the full-stack products around
+                them.{" "}
+                <Link href="/#contact" className="underline underline-offset-4 hover:opacity-100">
+                  Available for contract work
+                </Link>
+                .
+              </p>
 
               <div id="links" className="grid grid-cols-1 mb-20">
-                <h3 className="font-ibmPlexMono mb-2">Client Work:</h3>
+                <h3 className="font-ibmPlexMono mb-2">Work:</h3>
                 {workLinksData.map((link) => (
-                  <Link
-                    key={link.text}
-                    href={link.href}
-                    className="text-[0.9em] p-1 px-2 rounded-md -ml-2 w-fit hover:bg-white/10 dark:hover:bg-white/20"
-                    aria-label={link.ariaLabel}
-                  >
-                    - {link.text}
-                  </Link>
-                ))}
-
-                <h3 className="font-ibmPlexMono mt-3 mb-1">Personal Projects:</h3>
-                {projectLinksData.map((link) => (
                   <Link
                     key={link.text}
                     href={link.href}
@@ -152,7 +171,102 @@ function HomePage() {
             animate={expInView ? "show" : "hidden"}
             className="space-y-32 max-md:space-y-16"
           >
-            {/* 1. Vocabo Marketing Website (Jan 2026 - Present) - CURRENT */}
+            {/* 1. Independent: Serval (current) */}
+            <motion.div
+              variants={cardVariantsLeft}
+              className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center"
+            >
+              <div className="w-full lg:w-7/12">
+                <Link href="/work/serval">
+                  <div className="w-full rounded-lg overflow-hidden shadow-xl hover:brightness-[0.8] transition">
+                    <BrowserWindowHeader />
+                    <div className="relative">
+                      <Image
+                        alt="Serval website"
+                        src="/images/work/serval.png"
+                        width={1440}
+                        height={810}
+                        className="w-full h-auto rounded-b-lg"
+                      />
+                    </div>
+                  </div>
+                </Link>
+              </div>
+              <div className="w-full lg:w-5/12 lg:pl-4 max-w-xl mt-8 lg:mt-0">
+                <h3 className="text-2xl font-semibold mb-2">
+                  AI Systems Engineer
+                </h3>
+                <p className="mb-4 text-base opacity-90">
+                  Independent
+                  <br />
+                  Dec 2026 - Present
+                </p>
+                <p className="text-base">
+                  Building my own products with agentic workflows. Serval is a
+                  Chrome and Firefox extension that counts the hours of a
+                  language you actually listened to. It identifies the spoken
+                  language on the device across 105 languages, with no server
+                  and no account.
+                </p>
+                <div className="flex gap-3 mt-4">
+                  <Button
+                    href="/work/serval"
+                    ariaLabel="See more about Serval"
+                  >
+                    See More
+                  </Button>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* 2. Oxford Compass (2026) */}
+            <motion.div
+              variants={cardVariantsRight}
+              className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center"
+            >
+              <div className="w-full lg:w-5/12 order-2 lg:order-1">
+                <h3 className="text-2xl font-semibold mb-2">
+                  Software Engineer
+                </h3>
+                <p className="mb-4 text-base opacity-90">
+                  Oxford Compass · Compute and Cultivate
+                  <br />
+                  2026
+                </p>
+                <p className="text-base">
+                  Built automated data collection across hundreds of sources
+                  for a local events aggregator, in a two-person team, with
+                  monitoring and AI agents that keep it running. Evaluated AI
+                  models for the pipeline and set up CI with end-to-end tests.
+                </p>
+                <div className="flex gap-3 mt-4">
+                  <Button
+                    href="/work/oxfordCompass"
+                    ariaLabel="See more about Oxford Compass"
+                  >
+                    See More
+                  </Button>
+                </div>
+              </div>
+              <div className="w-full lg:w-7/12 order-1 lg:order-2">
+                <Link href="/work/oxfordCompass">
+                  <div className="w-full rounded-lg overflow-hidden shadow-xl hover:brightness-[0.8] transition">
+                    <BrowserWindowHeader />
+                    <div className="relative">
+                      <Image
+                        alt="Oxford Compass website"
+                        src="/images/work/oxfordcompass.png"
+                        width={1440}
+                        height={810}
+                        className="w-full h-auto rounded-b-lg"
+                      />
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            </motion.div>
+
+            {/* 3. Vocabo (Apr 2024 - Dec 2026) */}
             <motion.div
               variants={cardVariantsLeft}
               className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center"
@@ -169,17 +283,19 @@ function HomePage() {
               </div>
               <div className="w-full lg:w-5/12 lg:pl-4 max-w-xl mt-8 lg:mt-0">
                 <h3 className="text-2xl font-semibold mb-2">
-                  Full Stack Developer & Data Analyst
+                  Full Stack Developer
                 </h3>
                 <p className="mb-4 text-base opacity-90">
-                  Vocabo Vocabulary Builder
+                  Vocabo · Compute and Cultivate
                   <br />
-                  Jan 2026 - Present
+                  Apr 2024 - Dec 2026
                 </p>
                 <p className="text-base">
-                  Connected PostHog and Google Search Console MCP servers directly to the codebase, enabling AI-assisted
-                  analysis of user behaviour and search performance to drive product decisions. Maintaining Next.js
-                  marketing website with targeted SEO optimisation and ongoing Chrome extension development.
+                  Sole developer on a Chrome extension for vocabulary learning:{" "}
+                  {chromeUsers ?? "850+"} users, {chromeRating ? chromeRating.toFixed(1) : "4.7"}★,
+                  249+ languages. Express.js backend on Google App Engine, a
+                  pnpm and Turborepo monorepo, and PostHog and Search Console
+                  connected to the codebase through MCP.
                 </p>
                 <div className="flex gap-3 mt-4">
                   <Button
@@ -192,7 +308,7 @@ function HomePage() {
               </div>
             </motion.div>
 
-            {/* 2. Compute and Cultivate (Jan 2025 - Jan 2026) */}
+            {/* 4. Field engineering app (Jan 2025 - Jan 2026) */}
             <motion.div
               variants={cardVariantsRight}
               className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12"
@@ -202,7 +318,7 @@ function HomePage() {
                   React Native Developer
                 </h3>
                 <p className="mb-4 text-base opacity-90">
-                  Compute and Cultivate Ltd
+                  Compute and Cultivate
                   <br />
                   Contract Position • {contractDates}
                 </p>
@@ -214,68 +330,9 @@ function HomePage() {
               </div>
             </motion.div>
 
-            {/* 3. Vocabo Chrome Extension (Apr 2024 - Jan 2025) */}
+            {/* 5. Open Fern (Feb 2024 - Apr 2024) */}
             <motion.div
               variants={cardVariantsLeft}
-              className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center"
-            >
-              <div className="w-full lg:w-7/12">
-                <Link href="/work/vocabo" className="w-full max-w-4xl">
-                  <div className="rounded-lg overflow-hidden shadow-lg relative hover:brightness-[0.8] transition">
-                    <BrowserWindowHeader />
-                    <div className="relative aspect-video overflow-hidden">
-                      <video
-                        title="Vocabo Chrome Extension Demo"
-                        src="/videos/vocabo.mp4"
-                        autoPlay
-                        muted
-                        loop
-                        width={1280}
-                        height={720}
-                        className="h-auto rounded-b-lg"
-                        style={{
-                          objectFit: "cover",
-                          display: "block",
-                          position: "relative",
-                          top: "-12px",
-                          height: "calc(100% + 29px - 0px)",
-                          width: "100%",
-                        }}
-                        playsInline
-                        preload="metadata"
-                      />
-                    </div>
-                  </div>
-                </Link>
-              </div>
-              <div className="w-full lg:w-5/12 lg:pl-4 max-w-xl mt-8 lg:mt-0">
-                <h3 className="text-2xl font-semibold mb-2">
-                  Junior Full Stack Developer
-                </h3>
-                <p className="mb-4 text-base opacity-90">
-                  Vocabo - Language Learning Platform
-                  <br />
-                  Apr 2024 - Jan 2025
-                </p>
-                <p className="text-base">
-                  Built and shipped a Chromium browser extension from scratch, growing it to {chromeUsers ?? "135+"}
-                  {" "}weekly active users with a 4.9★ rating. Architected a pnpm/Turborepo monorepo and built an
-                  Express.js backend on Google App Engine handling 10,000+ monthly requests.
-                </p>
-                <div className="flex gap-3 mt-4">
-                  <Button
-                    href="/work/vocabo"
-                    ariaLabel="See more about Vocabo project"
-                  >
-                    See More
-                  </Button>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* 4. Open Fern (Feb 2024 - Apr 2024) */}
-            <motion.div
-              variants={cardVariantsRight}
               className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center"
             >
               <div className="w-full lg:w-5/12 order-2 lg:order-1">
@@ -320,6 +377,43 @@ function HomePage() {
               </div>
             </motion.div>
           </motion.div>
+        </div>
+      </section>
+
+      <section
+        id="how-i-work"
+        className="pb-32 max-md:pb-16 bg-theme-bg-light dark:bg-theme-bg-dark text-theme-text-light dark:text-theme-text-dark"
+      >
+        <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
+          <h2 className="text-2xl font-semibold mb-8 font-ibmPlexMono">
+            How I work
+          </h2>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 list-none">
+            {howIWork.map((item) => (
+              <li
+                key={item.title}
+                className="bg-gray-100 dark:bg-white/5 p-5 sm:p-6 rounded-xl"
+              >
+                <h3 className="font-semibold text-lg mb-1">{item.title}</h3>
+                <p className="opacity-70">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-10 text-sm opacity-70 font-ibmPlexMono">
+            Earlier work:{" "}
+            {earlierWorkLinksData.map((link, i) => (
+              <span key={link.text}>
+                <Link
+                  href={link.href}
+                  aria-label={link.ariaLabel}
+                  className="underline underline-offset-4 hover:opacity-100"
+                >
+                  {link.text}
+                </Link>
+                {i < earlierWorkLinksData.length - 1 ? " · " : ""}
+              </span>
+            ))}
+          </p>
         </div>
       </section>
 

@@ -5,13 +5,13 @@ import React, { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView, Variants } from "framer-motion";
-import { FaMailBulk, FaGithub, FaChevronDown } from "react-icons/fa";
+import { FaMailBulk, FaChevronDown } from "react-icons/fa";
 import { PulseLoader } from "react-spinners";
 
 interface Skill {
   name: string;
   description: string;
-  icon: string;
+  icon?: string;
 }
 
 interface SkillCategory {
@@ -21,38 +21,42 @@ interface SkillCategory {
 
 const skillCategories: SkillCategory[] = [
   {
-    title: "Frontend",
+    title: "Agentic development",
     skills: [
-      { name: "React & React Native", description: "Building component-based UIs for web and mobile", icon: "/images/icons/react.webp" },
-      { name: "Expo", description: "Rapid mobile development with managed workflow", icon: "/images/icons/expoGo.svg" },
-      { name: "Next.js", description: "Server-side rendering and static site generation", icon: "/images/icons/next.webp" },
-      { name: "TypeScript", description: "Type-safe JavaScript for better developer experience", icon: "/images/icons/typescript.png" },
-      { name: "Tailwind CSS", description: "Utility-first CSS framework for rapid styling", icon: "/images/icons/tailwind.webp" },
-      { name: "CSS/SCSS", description: "Custom styling and animations", icon: "/images/icons/css.webp" },
-      { name: "Responsive Design", description: "Mobile-first, accessible interfaces", icon: "/images/icons/html.webp" },
+      { name: "Claude Code", description: "My daily tool on every project, often with several agents at once", icon: "/images/icons/claude.png" },
+      { name: "Multi-agent workflows", description: "Splitting work across agents that build, test and review" },
+      { name: "MCP servers", description: "Agents read analytics, search and database data before deciding" },
+      { name: "Hooks and skills", description: "Guardrails and repeatable procedures written into the harness" },
+      { name: "Agent browser automation", description: "Agents that drive a real browser in the background" },
     ],
   },
   {
-    title: "Backend",
+    title: "AI tools and APIs",
     skills: [
-      { name: "Node.js", description: "JavaScript runtime for server-side applications", icon: "/images/icons/js.webp" },
-      { name: "Express", description: "Web framework for building RESTful APIs", icon: "/images/icons/js.webp" },
-      { name: "MongoDB", description: "NoSQL database for flexible data storage", icon: "/images/icons/mongodb.webp" },
-      { name: "Supabase", description: "Open source Firebase alternative with PostgreSQL", icon: "/images/icons/supabase.jpeg" },
-      { name: "RESTful APIs", description: "Designing and implementing robust API endpoints", icon: "/images/icons/axios.webp" },
-      { name: "Authentication", description: "Secure user authentication and authorization", icon: "/images/icons/next-auth.webp" },
+      { name: "Model APIs", description: "Claude, OpenAI and DeepSeek" },
+      { name: "Local models", description: "Ollama, running on my own hardware" },
+      { name: "Decision models", description: "TypeSafe Jev for classification and scoring" },
+      { name: "Model evaluation", description: "Comparing models on the same task before choosing one" },
     ],
   },
   {
-    title: "Tools",
+    title: "Product engineering",
     skills: [
-      { name: "Git & GitHub", description: "Version control and collaboration", icon: "github" },
-      { name: "VS Code", description: "Customized editor for efficient development", icon: "/images/icons/vscode.webp" },
-      { name: "Vercel", description: "Deployment and hosting platform", icon: "/images/icons/vercel.png" },
-      { name: "Google App Engine", description: "Scalable cloud application hosting", icon: "/images/icons/appEngine.webp" },
-      { name: "Claude Code", description: "AI-assisted development and code generation", icon: "/images/icons/claude.png" },
-      { name: "CodeRabbit", description: "AI-powered code review automation", icon: "/images/icons/codeRabbit.svg" },
-      { name: "PostHog", description: "Product analytics and feature flags", icon: "/images/icons/posthog.jpeg" },
+      { name: "TypeScript", description: "My main language, front end and back end", icon: "/images/icons/typescript.png" },
+      { name: "React & React Native", description: "Component-based UIs for web and mobile", icon: "/images/icons/react.webp" },
+      { name: "Next.js", description: "Server-rendered and static sites", icon: "/images/icons/next.webp" },
+      { name: "Browser extensions", description: "Chrome and Firefox, Manifest V3" },
+      { name: "Node.js & Express", description: "APIs and backend services", icon: "/images/icons/js.webp" },
+    ],
+  },
+  {
+    title: "Shipping",
+    skills: [
+      { name: "Vercel", description: "Deployment and hosting", icon: "/images/icons/vercel.png" },
+      { name: "Google App Engine", description: "Cloud hosting for backend services", icon: "/images/icons/appEngine.webp" },
+      { name: "PostHog", description: "Product analytics that drive decisions", icon: "/images/icons/posthog.jpeg" },
+      { name: "SEO & Search Console", description: "Getting pages indexed and found" },
+      { name: "Chrome Web Store", description: "Publishing and maintaining live extensions" },
     ],
   },
 ];
@@ -98,22 +102,61 @@ const scrollIndicatorVariants: Variants = {
   },
 };
 
+function SkillSection({ category }: { category: SkillCategory }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.3 });
+
+  return (
+    <section ref={ref} className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          variants={sectionVariants}
+          initial="hidden"
+          animate={inView ? "show" : "hidden"}
+        >
+          <motion.h2
+            variants={cardVariants}
+            className="text-2xl sm:text-3xl font-semibold mb-8 sm:mb-12 text-center font-ibmPlexMono"
+          >
+            {category.title}
+          </motion.h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            {category.skills.map((skill) => (
+              <motion.div
+                key={skill.name}
+                variants={cardVariants}
+                className="bg-gray-100 dark:bg-white/5 p-4 sm:p-6 rounded-xl hover:bg-gray-200 dark:hover:bg-white/10 transition-colors"
+              >
+                <div className="flex items-start gap-4">
+                  {skill.icon && (
+                    <Image
+                      src={skill.icon}
+                      alt=""
+                      width={48}
+                      height={48}
+                      className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 object-contain rounded-lg"
+                    />
+                  )}
+                  <div className="min-w-0">
+                    <h3 className="font-semibold text-base sm:text-lg">{skill.name}</h3>
+                    <p className="text-sm sm:text-base opacity-70 mt-1">{skill.description}</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 export default function AboutMe() {
   const [profileImageLoading, setProfileImageLoading] = useState(true);
 
-  // Refs for scroll-triggered animations
-  const frontendRef = useRef(null);
-  const backendRef = useRef(null);
-  const toolsRef = useRef(null);
+  // Ref for scroll-triggered animation
   const contactRef = useRef(null);
-
-  const frontendInView = useInView(frontendRef, { once: true, amount: 0.3 });
-  const backendInView = useInView(backendRef, { once: true, amount: 0.3 });
-  const toolsInView = useInView(toolsRef, { once: true, amount: 0.3 });
   const contactInView = useInView(contactRef, { once: true, amount: 0.5 });
-
-  const sectionRefs = [frontendRef, backendRef, toolsRef];
-  const sectionInViews = [frontendInView, backendInView, toolsInView];
 
   return (
     <main className="min-h-screen bg-theme-bg-light dark:bg-theme-bg-dark text-theme-text-light dark:text-theme-text-dark">
@@ -167,12 +210,14 @@ export default function AboutMe() {
             Hi, I'm Angus Blomley
           </h1>
           <p className="text-lg sm:text-xl font-rubik leading-relaxed tracking-normal opacity-90 max-w-2xl text-justify">
-            I'm driven by the challenge of turning complex problems into
-            elegant, intuitive interfaces. As a React / React Native developer,
-            I specialize in building high-performance web and mobile applications,
-            from Chrome extensions to cross-platform apps. I care deeply about
-            input latency, responsive interfaces, and the details that make
-            software feel polished and enjoyable to use.
+            I build software where AI agents do real work: gathering messy
+            data, checking their own output and shipping code inside
+            guardrails. I'm a TypeScript and React developer who gets much
+            larger systems built by directing agents well. Over the past year
+            that has meant an events platform that collects from hundreds of
+            websites, and my own browser extension that identifies spoken
+            language on the device. I'm based in Northern Ireland and
+            available for contract work.
           </p>
         </motion.div>
 
@@ -188,54 +233,8 @@ export default function AboutMe() {
       </section>
 
       {/* Skills Sections */}
-      {skillCategories.map((category, categoryIndex) => (
-        <section
-          key={category.title}
-          ref={sectionRefs[categoryIndex]}
-          className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8"
-        >
-          <div className="max-w-6xl mx-auto">
-            <motion.div
-              variants={sectionVariants}
-              initial="hidden"
-              animate={sectionInViews[categoryIndex] ? "show" : "hidden"}
-            >
-              <motion.h2
-                variants={cardVariants}
-                className="text-2xl sm:text-3xl font-semibold mb-8 sm:mb-12 text-center font-ibmPlexMono"
-              >
-                {category.title}
-              </motion.h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                {category.skills.map((skill) => (
-                  <motion.div
-                    key={skill.name}
-                    variants={cardVariants}
-                    className="bg-gray-100 dark:bg-white/5 p-4 sm:p-6 rounded-xl hover:bg-gray-200 dark:hover:bg-white/10 transition-colors"
-                  >
-                    <div className="flex items-start gap-4">
-                      {skill.icon === "github" ? (
-                        <FaGithub className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-lg" />
-                      ) : (
-                        <Image
-                          src={skill.icon}
-                          alt={skill.name}
-                          width={48}
-                          height={48}
-                          className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 object-contain rounded-lg"
-                        />
-                      )}
-                      <div className="min-w-0">
-                        <h3 className="font-semibold text-base sm:text-lg">{skill.name}</h3>
-                        <p className="text-sm sm:text-base opacity-70 mt-1">{skill.description}</p>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          </div>
-        </section>
+      {skillCategories.map((category) => (
+        <SkillSection key={category.title} category={category} />
       ))}
 
       {/* Contact CTA */}
