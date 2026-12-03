@@ -1,122 +1,90 @@
-import { Reveal } from "@/components/common/Reveal";
 import Image from "next/image";
+import Link from "next/link";
+import { Reveal } from "@/components/common/Reveal";
+
+const education = [
+  {
+    school: "Ravensbourne University London",
+    award: "BSc (Hons) Broadcast Engineering · 2:1",
+    dates: "Sep 2021 - Apr 2024",
+    logo: { src: "/images/index/ravensbourne-black.png", width: 4725, height: 1170 },
+    courses: [
+      { name: "Software Development & Programming" },
+      { name: "Python & Data Structures" },
+      { name: "Low-Level Programming (Arduino)" },
+      { name: "Computer Architecture & Operating Systems" },
+      { name: "Algorithms & Computational Theory" },
+      { name: "Final Major Project", href: "/work/fmp" },
+    ],
+  },
+  {
+    school: "Belfast Metropolitan College",
+    award: "IT Extended Diploma, Level 3",
+    dates: "Sep 2015 - Jun 2018",
+    logo: { src: "/images/index/belfastmet.png", width: 600, height: 400 },
+    courses: [
+      { name: "Software Design and Development" },
+      { name: "Website Production" },
+      { name: "Information Systems" },
+      { name: "Computer Systems" },
+      { name: "Communication and Employability Skills" },
+    ],
+  },
+];
+
+const chip =
+  "rounded-full border border-black/10 dark:border-white/15 px-3 py-1 text-sm opacity-80";
 
 export function EducationSection() {
   return (
-    <section id="education" className="overflow-x-hidden text-neutral-800">
-      <div className="py-16 max-md:py-10 bg-neutral-300">
-        <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          <div className="grid grid-cols-2 max-md:grid-cols-1 gap-y-16 gap-x-20 max-xl:gap-x-12 max-md:gap-y-12 items-center">
+    <section id="education" className="py-16 max-md:py-10">
+      <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+        <h2 className="text-2xl font-semibold mb-10 font-ibmPlexMono">
+          Education
+        </h2>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {education.map((item, i) => (
             <Reveal
-              className="rounded-lg flex flex-col justify-center min-h-[240px] items-end max-md:items-start"
+              key={item.school}
+              delay={i * 80}
+              className="h-full rounded-xl bg-gray-100 dark:bg-white/5 p-6 sm:p-8"
             >
-              <div className="w-full max-w-xl">
-                <h3 className="text-2xl font-semibold mb-4">
-                  Ravensbourne University London
-                </h3>
-                <p className="degree mb-6">
-                  BSc (Hons) Broadcast Engineering - 2:1 <br />
-                  September 2021 - April 2024
-                </p>
-                <div className="education-level mt-4">
-                  <h4 className="text-xl mb-4 font-semibold">
-                    Key Courses and Projects
-                  </h4>
-                  <ul className="course-list list-disc pl-5 mb-6 space-y-2">
-                    <li>Software Development & Programming</li>
-                    <li>Python & Data Structures</li>
-                    <li>Low-Level Programming (Arduino)</li>
-                    <li>Computer Architecture & Operating Systems</li>
-                    <li>Algorithms & Computational Theory</li>
-                    <li>Final Major Project</li>
-                  </ul>
-                  <p className="font-semibold mt-4 mb-6">
-                    Total Degree Credits: 360
-                  </p>
-                  <div className="mt-8">
-                    <Image
-                      width={300}
-                      height={150}
-                      id="ravensbourne-light"
-                      src="/images/index/ravensbourne-black.png"
-                      alt="Ravensbourne University (Light Mode Logo)"
-                      className="block"
-                    />
-                    <Image
-                      width={300}
-                      height={150}
-                      id="ravensbourne-dark"
-                      src="/images/index/ravensbourne-white.png"
-                      alt="Ravensbourne University (Dark Mode Logo)"
-                      className="hidden"
-                    />
-                  </div>
-                </div>
+              <div className="flex items-center justify-between gap-4 mb-6">
+                {/* The logos are dark artwork, so they sit on a white plate in both themes. */}
+                <span className="flex h-14 w-36 items-center justify-center rounded-lg bg-white px-3 py-2 shadow-sm">
+                  <Image
+                    src={item.logo.src}
+                    alt=""
+                    width={item.logo.width}
+                    height={item.logo.height}
+                    sizes="144px"
+                    className="max-h-full w-auto object-contain"
+                  />
+                </span>
+                <span className="font-ibmPlexMono text-sm opacity-70 text-right">
+                  {item.dates}
+                </span>
               </div>
+              <h3 className="text-xl font-semibold mb-1">{item.school}</h3>
+              <p className="opacity-70 mb-5">{item.award}</p>
+              <ul className="flex flex-wrap gap-2 list-none">
+                {item.courses.map((course) => (
+                  <li key={course.name}>
+                    {course.href ? (
+                      <Link
+                        href={course.href}
+                        className={`${chip} inline-block underline underline-offset-4 hover:opacity-100`}
+                      >
+                        {course.name}
+                      </Link>
+                    ) : (
+                      <span className={`${chip} inline-block`}>{course.name}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </Reveal>
-            <Reveal
-              className="relative flex items-center justify-center min-h-[240px] max-md:justify-start"
-            >
-              <Image
-                id="graduation"
-                alt="graduation"
-                src="/images/index/graduation.svg"
-                width={360}
-                height={360}
-                className="max-w-full h-auto"
-              />
-            </Reveal>
-          </div>
-        </div>
-      </div>
-      <div className="w-full bg-neutral-200 py-16 max-md:py-10">
-        <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          <div className="grid grid-cols-2 max-md:grid-cols-1 gap-y-16 gap-x-20 max-xl:gap-x-12 max-md:gap-y-12 items-center">
-            <Reveal
-              className="rounded-lg flex flex-col justify-center min-h-[240px]"
-            >
-              <div className="w-full max-w-xl">
-                <h3 className="text-2xl font-semibold mb-4">
-                  Belfast Metropolitan
-                </h3>
-                <p className="diploma mb-6">
-                  IT Extended Diploma Level 3<br />
-                  September 2015 - June 2018
-                </p>
-                <div className="education-level mt-4">
-                  <h4 className="text-xl mb-4 font-semibold">Key Courses</h4>
-                  <ul className="course-list list-disc pl-5 mb-6 space-y-2">
-                    <li>Communication and Employability Skills</li>
-                    <li>Information Systems</li>
-                    <li>Software Design and Development</li>
-                    <li>Website Production</li>
-                    <li>Computer Systems</li>
-                  </ul>
-                  <div className="mt-8">
-                    <Image
-                      width={150}
-                      height={150}
-                      id="belfastmet"
-                      src="/images/index/belfastmet.png"
-                      alt="Belfast Metropolitan"
-                    />
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-            <Reveal
-              className="relative flex items-center justify-end min-h-[240px]"
-            >
-              <Image
-                id="computer"
-                alt="Computer"
-                src="/images/index/computer.svg"
-                width={360}
-                height={360}
-                className="max-w-full h-auto -rotate-45"
-              />
-            </Reveal>
-          </div>
+          ))}
         </div>
       </div>
     </section>

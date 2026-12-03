@@ -197,7 +197,7 @@ export default async function HomePage() {
               media={
                 <BrowserFrame>
                   <div className="relative aspect-video overflow-hidden">
-                    <VocaboMiniWebsite />
+                    <VocaboMiniWebsite rating={stats.rating} />
                   </div>
                 </BrowserFrame>
               }
@@ -236,7 +236,7 @@ export default async function HomePage() {
                     src="/images/work/openfern.png"
                     width={1102}
                     height={703}
-                    className="w-full h-auto"
+                    className="w-full aspect-video object-cover object-top"
                   />
                 </BrowserFrame>
               }

@@ -25,6 +25,22 @@ module.exports = {
       height: {
         'auto': 'auto',
       },
+      keyframes: {
+        // The Vocabo site's hero icon: a slow bob, with sparkles that turn.
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-10px)" },
+        },
+        sparkle: {
+          "0%": { transform: "scale(1) rotate(0deg)" },
+          "50%": { transform: "scale(1.2) rotate(180deg)" },
+          "100%": { transform: "scale(1) rotate(360deg)" },
+        },
+      },
+      animation: {
+        float: "float 3s ease-in-out infinite",
+        sparkle: "sparkle 4s ease-in-out infinite",
+      },
       fontFamily: {
         hiraKakuPro: ['HiraKakuPro', 'sans-serif'],
         hiraKakuStd: ['HiraKakuStd', 'sans-serif'],
@@ -34,20 +50,6 @@ module.exports = {
         ibmPlexMono: ['IBM Plex Mono', 'monospace']
       },
     },
-  },
-  keyframes: {
-    'zoom-out': {
-      '0%': { transform: 'scale(1.1)' },
-      '100%': { transform: 'scale(1)' },
-    },
-    'sparkle': {
-      '0%, 100%': { transform: 'scale(1) rotate(0deg)' },
-      '50%': { transform: 'scale(1.2) rotate(180deg)' },
-    },
-  },
-  animation: {
-    'zoom-out': 'zoom-out 0.5s ease-out forwards',
-    'sparkle': 'sparkle 4s ease-in-out infinite',
   },
   darkMode: 'class',
   variants: {

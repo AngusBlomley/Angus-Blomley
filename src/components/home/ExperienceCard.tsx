@@ -44,7 +44,7 @@ export function ExperienceCard({
       <p className="font-ibmPlexMono text-sm opacity-70 mb-4">{dates}</p>
 
       <Reveal className="flex flex-col lg:flex-row gap-8 lg:gap-12 lg:items-start">
-        <div className="w-full lg:w-5/12 max-w-xl">
+        <div className="w-full lg:w-5/12 lg:flex-none">
           <h3 className="text-2xl font-semibold mb-1">{title}</h3>
           <p className="mb-4 text-base opacity-70">{role}</p>
           <p className="text-base">{children}</p>
@@ -56,7 +56,7 @@ export function ExperienceCard({
             </div>
           )}
         </div>
-        <div className="w-full lg:w-7/12">
+        <div className="w-full lg:flex-1 min-w-0">
           {href ? (
             <Link
               href={href}
