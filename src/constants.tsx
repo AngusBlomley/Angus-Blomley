@@ -27,6 +27,19 @@ export const handleResumeClick = (): void => {
   window.open("/pdf/Angus-Blomley.pdf", "_blank");
 };
 
+// Every project page, in the order the work section steps through them.
+// "featured" ones appear in the nav and the home page hero.
+export const projects = [
+  { slug: "serval", title: "Serval", featured: true },
+  { slug: "oxfordCompass", title: "Oxford Compass", featured: true },
+  { slug: "vocabo", title: "Vocabo", featured: true },
+  { slug: "openfern", title: "Open Fern Studio", featured: true },
+  { slug: "stringBox", title: "String Box", featured: false },
+  { slug: "fmp", title: "Final Major Project", featured: false },
+  { slug: "meetly", title: "Meetly", featured: false },
+  { slug: "beFirst", title: "Be First", featured: false },
+];
+
 export const sectionsDataConstants: SectionConstant[] = [
   {
     id: "home",
@@ -57,12 +70,9 @@ export const sectionsDataConstants: SectionConstant[] = [
     name: "Work",
     iconIdentifier: "FaBriefcase",
     link: "/work/serval",
-    subLinks: [
-      { name: "Serval", link: "/work/serval" },
-      { name: "Oxford Compass", link: "/work/oxfordCompass" },
-      { name: "Vocabo", link: "/work/vocabo" },
-      { name: "Open Fern Studio", link: "/work/openfern" },
-    ],
+    subLinks: projects
+      .filter((p) => p.featured)
+      .map((p) => ({ name: p.title, link: `/work/${p.slug}` })),
   },
   {
     id: "contact",
@@ -94,15 +104,13 @@ export const workLinksData =
     })) || [];
 
 // Older projects: kept as pages, linked from one line on the home page
-export const earlierWorkLinksData = [
-  { href: "/work/stringBox", text: "String Box" },
-  { href: "/work/fmp", text: "Final Major Project" },
-  { href: "/work/meetly", text: "Meetly" },
-  { href: "/work/beFirst", text: "Be First" },
-].map((link) => ({
-  ...link,
-  ariaLabel: `View project details about ${link.text}`,
-}));
+export const earlierWorkLinksData = projects
+  .filter((p) => !p.featured)
+  .map((p) => ({
+    href: `/work/${p.slug}`,
+    text: p.title,
+    ariaLabel: `View project details about ${p.title}`,
+  }));
 
 export const profileLinksData = [
   {
@@ -119,53 +127,3 @@ export const profileLinksData = [
   },
 ];
 
-export const ascii = `&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$XxxXXXXX$$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$+;::::::::::::::;;+XX&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&&&&&&&&X;:::::::::::::::::::::::+X$&&&&&&&&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&&&&&&+::::::::::::::::::::::::;:::::X&&&&&&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&&&&x;:::::::::::::::::::::::::::;;:::+$&&&&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&&X;::::::::::::::::::::::::::;:::;;;:::x&&&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&+:::;:::::::::::::::::::::::::::::;::::::x&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&$::;::::::::::::::::::::::::::::::::::::::::x&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&;:::::::::::::::::::::::::::::;::::::::::::::X&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&$:::::::::::::::;;;;;;;++++++++++;;;+;;:::::::x&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&X::::::::::;;;;;;;;+++++++xxxxxxxxxxxx++;:::::+&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&$::;:::::;++++++++++++xxxxxxxxxxXXXXXXXXxxx;::;&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&X::;:::;++++++++++x++xxxxxxxxxxxXXXXXXXXXXXx;::$&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&x::::;+xxxxxxxxxx++x+xxxxxxxxxxxxXXXXXXXXXXx+::$&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&X:;;++xxxxxxxxxx+++++xxxxxxxxxxxxXXXXXXXXXXX+::&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&$::;+xxXXXxxxxxxxxxxxxxxxxxxxxxxXXXXXXXXXXXX+:;&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&;;;+xxXXXXXxx+xxxxxxxxxxxxxxxxXXXXXXXXxXXXx+:+&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&+;;+xXXXXxx++;;;;;;;+++xxxxxxxx++;;;;+++xxxx:x&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&x;++xXXXx+++;;;;::::;;;++xxx++++;;;+++xx++xx;x&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&X;+;xXXXxxxx++++++;;;;;+xxxXxx++;;;+xxxxxxxx;X&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&X+;;;xXXXXXx+;;;::;;:::;xxxXXXx+::::::;:;+xXx;+X&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&$:xX+++XXXXx;::;;::;;::;;+xxxXXxx;;;::;+++xXXX+X+$&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&;xxXxxXXXXxx++++;;;;::;+xxxxXXXxx+++xxXXXXXXXxXx&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&xx++XXXXXXxxxxx+++;;;++xXx+xXXXXXXxxXXXX$$XXXxXX&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&x:::+XX$XXXxxxx+++++++xXx++xxxXXXXXXXX$$$$$XX++x$&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&+::;xXX$$XXxxxx++++;;+xxx+xxXxxxXXXXX$$$$$$XXx++$&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&X+;;;XX$$XXXxxx+++;;;;+xXxxxXXXxxXXX$$$$$$XXX++x$&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&$XXx;xXX$XXXxxxx++;;;;xx+x+++++xxxXXX$$$$$$Xxx$X$&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&$XxxXXX$$XXxxxx++;;;;;:;+;;++;+XXXXX$$$$$$XxxX$&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&$xxxXXXXXXxxx+++;;;:::;;;+;;;+xXX$$$$$XXXxx$&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&&&$xXXXXXXXxx+;;:::::;;;:::::::;+x$$$$XXx+$&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&&&&xxXXxxXXxx;:::;;;;;;;:;;;;;;;::+XXXXxxx&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&&&&XxXXx+xxx;;;::;;:::::;;;;;;;:::;xXx+++x&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&&&&$xXxx+xxx++;++x++++++++++++xXx;+Xx++x+$&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&&&&&xxxxxxxxx+++xxxx+++++++xXXX$X+xx++x++&&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&&&&&$+xxxxxxx+;+++++++++;+xxxxxXx+xxxx;;$&&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&&&&&&X;++xx++;;;+++++++;;;xx+++++++xx;+&&&&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&&&&&&$X+:;x++;;;;++;;;;;;+++;;+;;;;+:x&&&&&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&&&&$+XXXx;:;;;:;;;;;;;;;;;;;;;;;:::;x&&&&&&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&&&$;:XXXXx+;:::::::;;;;;;:::::::::xXX&&&&&&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&&$;::xXXxxxx+;:::::::::::::::::;xX$XX$&&&&&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&&$x;::;xXxxxxxxx+++;:::::::;;+xxXXXXXx;&&&&&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&$xx++;:;++x+++++xxx+++++++xXXXXXXXXXXx:X&&&&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&&&&xxx+++;;::;+++++xxxx++++xxXXXXXXXXXXXx:x&&&&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&&&&&$x+xx+;;x++;::;;++++++xx++++xxxXXXXXXXXX+:+&&&&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&&&&$$X+;:;xx+;;+x+++::;+++++++xx++++xxXXxXXXXXX;:+&&&&&&&&&&&&&&&&&&&&&&&&
-&&&&&&&&&$x;;;;;::;+++;;;+++++;;;+++++++xxxxxxxXXxXXXXX+:;++X&&&&&&&&&&&&&&&&&&&&&&
-&&&&&$X+;:;;;;;+:::;++;;:;++++++++++++++xxxxxxXXXXXXXXx::+x+;+X&&&&&&&&&&&&&&&&&&&&
-&$Xx++;;;;;;;;;+;:::;;;;;:;++++++++++++++++xxxxxXXXXXx::+xx+++++xX$&&&&&&&&&&&&&&&&
-x++++;;;;;;;;;++++;:::;;;;;;+++++++++++++++++xxxXXXXx::+xxx++x+++++xX&&&&&&&&&&&&&&`;

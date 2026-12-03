@@ -1,5 +1,5 @@
 import React from "react";
-import { Sparkles } from "lucide-react";
+import { HiSparkles as Sparkles } from "react-icons/hi2";
 
 export function VocaboMiniWebsite() {
   return (

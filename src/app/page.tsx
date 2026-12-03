@@ -1,8 +1,4 @@
-"use client";
-
-import { useRef, useEffect, useState } from "react";
-import { motion, useInView, Variants } from "framer-motion";
-import { FaArrowUp, FaExternalLinkAlt } from "react-icons/fa";
+import { FaExternalLinkAlt } from "react-icons/fa";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -10,17 +6,26 @@ import {
   earlierWorkLinksData,
   profileLinksData,
 } from "../constants";
-import Button from "@/components/common/Button";
 import { EducationSection } from "@/components/home/EducationSection";
 import { ContactSection } from "@/components/home/ContactSection";
-import { BrowserWindowHeader } from "@/components/common/BrowserWindowHeader";
-import { useScrollToTop } from "@/hooks/useScrollToTop";
+import { BrowserFrame, ExperienceCard } from "@/components/home/ExperienceCard";
+import { Reveal } from "@/components/common/Reveal";
+import { ScrollTopButton } from "@/components/common/ScrollTopButton";
 import { VocaboMiniWebsite } from "@/components/work/VocaboMiniWebsite";
+import { FieldAppMock } from "@/components/work/FieldAppMock";
+import { getChromeStoreStats } from "@/lib/chromeStoreStats";
+
+// Rebuilt at most once a day, so the Vocabo figures stay current.
+export const revalidate = 86400;
 
 const howIWork = [
   {
     title: "Agents in parallel",
     text: "Claude Code every day, with several agents working at once across separate checkouts of the same project.",
+  },
+  {
+    title: "The right model for the job",
+    text: "Specialised models for narrow tasks such as classification, scoring and language detection, some running on my own hardware, and agents where judgement is needed.",
   },
   {
     title: "Real data first",
@@ -30,95 +35,47 @@ const howIWork = [
     title: "Guardrails in code",
     text: "Hooks that block risky actions, and tests that must fail if a bug comes back.",
   },
-  {
-    title: "My own tooling",
-    text: "A background browser that agents drive without interrupting me, and local models running on my own hardware.",
-  },
 ];
 
-function HomePage() {
-  // Custom hooks
-  const { showScrollTop, scrollToTop } = useScrollToTop();
+const linkClass =
+  "text-[0.9em] p-1 px-2 rounded-md -ml-2 w-fit hover:bg-black/5 dark:hover:bg-white/20";
 
-  const [chromeUsers, setChromeUsers] = useState<number | null>(null);
-  const [chromeRating, setChromeRating] = useState<number | null>(null);
-
-  useEffect(() => {
-    fetch("/api/chrome-stats")
-      .then((res) => res.json())
-      .then((data) => {
-        setChromeUsers(data.users);
-        setChromeRating(data.rating);
-      })
-      .catch(() => {});
-  }, []);
-
-  const contractDates = "Jan 2025 - Jan 2026";
-
-  // Animation refs and variants
-  const expRef = useRef(null);
-  const expInView = useInView(expRef, { once: true, amount: 0.2 });
-
-  const parentVariants: Variants = {
-    hidden: {},
-    show: {
-      transition: {
-        staggerChildren: 0.3,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const cardVariantsLeft: Variants = {
-    hidden: { opacity: 0, x: -60 },
-    show: {
-      opacity: 1,
-      x: 0,
-      transition: { duration: 0.8, ease: "easeOut" },
-    },
-  };
-
-  const cardVariantsRight: Variants = {
-    hidden: { opacity: 0, x: 60 },
-    show: {
-      opacity: 1,
-      x: 0,
-      transition: { duration: 0.8, ease: "easeOut" },
-    },
-  };
+export default async function HomePage() {
+  const stats = await getChromeStoreStats();
 
   return (
     <>
       <section
-        className="section flex lg:mt-12 justify-center lg:items-center w-full lg:h-screen"
-        role="region"
+        className="section flex lg:mt-12 justify-center lg:items-center w-full lg:min-h-[80vh]"
         aria-label="Introduction"
       >
         <main className="max-lg:mt-20 max-lg:w-screen max-sm:w-full max-lg:px-4">
-          <article className="grid grid-cols-2 max-md:grid-cols-1">
+          <article className="grid grid-cols-2 max-md:grid-cols-1 gap-x-8">
             <div className="max-md:mx-auto max-md:w-96 max-sm:w-72">
               <h1 className="font-ibmPlexMono italic mb-2 text-xl md:text-2xl">
                 Angus Blomley
               </h1>
-              <h2 className="w-full mb-4 text-lg md:text-lg opacity-80">
+              <h2 className="w-full mb-4 text-lg opacity-80">
                 AI Systems Engineer
               </h2>
-              <p className="mb-6 max-w-sm text-[0.95em] opacity-80">
-                I build agent pipelines and the full-stack products around
-                them.{" "}
-                <Link href="/#contact" className="underline underline-offset-4 hover:opacity-100">
-                  Available for contract work
-                </Link>
-                .
+              <p className="mb-5 max-w-sm text-[0.95em] opacity-80">
+                I build AI systems that pair agents with specialised models,
+                and the full-stack products around them.
               </p>
+              <Link
+                href="/#contact"
+                className="inline-flex items-center mb-8 px-5 py-2.5 rounded-md text-sm font-medium bg-theme-text-light text-theme-bg-light dark:bg-theme-text-dark dark:text-theme-bg-dark hover:opacity-85 transition-opacity"
+              >
+                Available for contract work
+              </Link>
 
-              <div id="links" className="grid grid-cols-1 mb-20">
+              <div id="links" className="grid grid-cols-1 mb-12">
                 <h3 className="font-ibmPlexMono mb-2">Work:</h3>
                 {workLinksData.map((link) => (
                   <Link
                     key={link.text}
                     href={link.href}
-                    className="text-[0.9em] p-1 px-2 rounded-md -ml-2 w-fit hover:bg-white/10 dark:hover:bg-white/20"
+                    className={linkClass}
                     aria-label={link.ariaLabel}
                   >
                     - {link.text}
@@ -127,17 +84,17 @@ function HomePage() {
 
                 <h3 className="font-ibmPlexMono mt-3 mb-1">Profiles:</h3>
                 {profileLinksData.map((link) => (
-                    <a
-                      key={link.text}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[0.9em] p-1 px-2 rounded-md -ml-2 w-fit hover:bg-white/10 dark:hover:bg-white/20 flex items-center gap-1.5"
-                      aria-label={link.ariaLabel}
-                    >
-                      <FaExternalLinkAlt className="text-[0.7em] opacity-60" aria-hidden="true" />
-                      {link.text}
-                    </a>
+                  <a
+                    key={link.text}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${linkClass} flex items-center gap-1.5`}
+                    aria-label={link.ariaLabel}
+                  >
+                    <FaExternalLinkAlt className="text-[0.7em] opacity-60" aria-hidden="true" />
+                    {link.text}
+                  </a>
                 ))}
               </div>
             </div>
@@ -148,6 +105,7 @@ function HomePage() {
                 width={1080}
                 height={1078}
                 priority
+                sizes="(max-width: 640px) 256px, 420px"
                 className="rounded-2xl shadow-xl object-cover w-[420px] h-[420px] max-xl:w-[360px] max-xl:h-[360px] max-sm:w-64 max-sm:h-64"
               />
             </div>
@@ -155,258 +113,140 @@ function HomePage() {
         </main>
       </section>
 
-      <section
-        id="experience"
-        className="py-32 max-md:py-12 overflow-hidden bg-theme-bg-light dark:bg-theme-bg-dark text-theme-text-light dark:text-theme-text-dark"
-      >
-        <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          <motion.div
-            ref={expRef}
-            variants={parentVariants}
-            initial="hidden"
-            animate={expInView ? "show" : "hidden"}
-            className="space-y-32 max-md:space-y-16"
-          >
-            {/* 1. Independent: Serval (current) */}
-            <motion.div
-              variants={cardVariantsLeft}
-              className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center"
-            >
-              <div className="w-full lg:w-7/12">
-                <Link href="/work/serval">
-                  <div className="w-full rounded-lg overflow-hidden shadow-xl hover:brightness-[0.8] transition">
-                    <BrowserWindowHeader />
-                    <div className="relative">
-                      <Image
-                        alt="Serval website"
-                        src="/images/work/serval.png"
-                        width={1440}
-                        height={810}
-                        className="w-full h-auto rounded-b-lg"
-                      />
-                    </div>
-                  </div>
-                </Link>
-              </div>
-              <div className="w-full lg:w-5/12 lg:pl-4 max-w-xl mt-8 lg:mt-0">
-                <h3 className="text-2xl font-semibold mb-2">
-                  AI Systems Engineer
-                </h3>
-                <p className="mb-4 text-base opacity-90">
-                  Independent
-                  <br />
-                  Dec 2026 - Present
-                </p>
-                <p className="text-base">
-                  Building my own products with agentic workflows. Serval is a
-                  Chrome and Firefox extension that counts the hours of a
-                  language you actually listened to. It identifies the spoken
-                  language on the device across 105 languages, with no server
-                  and no account.
-                </p>
-                <div className="flex gap-3 mt-4">
-                  <Button
-                    href="/work/serval"
-                    ariaLabel="See more about Serval"
-                  >
-                    See More
-                  </Button>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* 2. Oxford Compass (2026) */}
-            <motion.div
-              variants={cardVariantsRight}
-              className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center"
-            >
-              <div className="w-full lg:w-5/12 order-2 lg:order-1">
-                <h3 className="text-2xl font-semibold mb-2">
-                  Software Engineer
-                </h3>
-                <p className="mb-4 text-base opacity-90">
-                  Oxford Compass · Compute and Cultivate
-                  <br />
-                  2026
-                </p>
-                <p className="text-base">
-                  Built automated data collection across hundreds of sources
-                  for a local events aggregator, in a two-person team, with
-                  monitoring and AI agents that keep it running. Evaluated AI
-                  models for the pipeline and set up CI with end-to-end tests.
-                </p>
-                <div className="flex gap-3 mt-4">
-                  <Button
-                    href="/work/oxfordCompass"
-                    ariaLabel="See more about Oxford Compass"
-                  >
-                    See More
-                  </Button>
-                </div>
-              </div>
-              <div className="w-full lg:w-7/12 order-1 lg:order-2">
-                <Link href="/work/oxfordCompass">
-                  <div className="w-full rounded-lg overflow-hidden shadow-xl hover:brightness-[0.8] transition">
-                    <BrowserWindowHeader />
-                    <div className="relative">
-                      <Image
-                        alt="Oxford Compass website"
-                        src="/images/work/oxfordcompass.png"
-                        width={1440}
-                        height={810}
-                        className="w-full h-auto rounded-b-lg"
-                      />
-                    </div>
-                  </div>
-                </Link>
-              </div>
-            </motion.div>
-
-            {/* 3. Vocabo (Apr 2024 - Dec 2026) */}
-            <motion.div
-              variants={cardVariantsLeft}
-              className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center"
-            >
-              <div className="w-full lg:w-7/12">
-                <Link href="/work/vocabo">
-                  <div className="w-full rounded-lg overflow-hidden shadow-xl hover:brightness-[0.8] transition">
-                    <BrowserWindowHeader />
-                    <div className="relative aspect-video overflow-hidden">
-                      <VocaboMiniWebsite />
-                    </div>
-                  </div>
-                </Link>
-              </div>
-              <div className="w-full lg:w-5/12 lg:pl-4 max-w-xl mt-8 lg:mt-0">
-                <h3 className="text-2xl font-semibold mb-2">
-                  Full Stack Developer
-                </h3>
-                <p className="mb-4 text-base opacity-90">
-                  Vocabo · Compute and Cultivate
-                  <br />
-                  Apr 2024 - Dec 2026
-                </p>
-                <p className="text-base">
-                  Sole developer on a Chrome extension for vocabulary learning:{" "}
-                  {chromeUsers ?? "850+"} users, {chromeRating ? chromeRating.toFixed(1) : "4.7"}★,
-                  249+ languages. Express.js backend on Google App Engine, a
-                  pnpm and Turborepo monorepo, and PostHog and Search Console
-                  connected to the codebase through MCP.
-                </p>
-                <div className="flex gap-3 mt-4">
-                  <Button
-                    href="/work/vocabo"
-                    ariaLabel="See more about Vocabo project"
-                  >
-                    See More
-                  </Button>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* 4. Field engineering app (Jan 2025 - Jan 2026) */}
-            <motion.div
-              variants={cardVariantsLeft}
-              className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center"
-            >
-              <div className="w-full lg:w-7/12">
-                <div className="mx-auto w-full max-w-sm rounded-2xl overflow-hidden border-[6px] border-gray-800 dark:border-gray-600 shadow-xl">
-                  <Image
-                    alt="Timesheet screen from the field engineering app"
-                    src="/images/work/field-app.png"
-                    width={1000}
-                    height={1100}
-                    className="w-full h-auto"
-                  />
-                </div>
-              </div>
-              <div className="w-full lg:w-5/12 lg:pl-4 max-w-xl mt-8 lg:mt-0">
-                <h3 className="text-2xl font-semibold mb-2">
-                  React Native Developer
-                </h3>
-                <p className="mb-4 text-base opacity-90">
-                  Compute and Cultivate
-                  <br />
-                  Contract Position • {contractDates}
-                </p>
-                <p className="text-base">
-                  Developed a React Native mobile application for field
-                  engineers, significantly improving site visit efficiency and
-                  data management.
-                </p>
-              </div>
-            </motion.div>
-
-            {/* 5. Open Fern (Feb 2024 - Apr 2024) */}
-            <motion.div
-              variants={cardVariantsLeft}
-              className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center"
-            >
-              <div className="w-full lg:w-5/12 order-2 lg:order-1">
-                <h3 className="text-2xl font-semibold mb-2">
-                  Front End Developer
-                </h3>
-                <p className="mb-4 text-base opacity-90">
-                  Open Fern Studio
-                  <br />
-                  Contract Position • Feb 2024 - Apr 2024
-                </p>
-                <p className="text-base">
-                  Created a responsive and SEO-optimized business website with
-                  modern design and animations for a social media marketing
-                  agency.
-                </p>
-                <div className="flex gap-3 mt-4">
-                  <Button
-                    href="/work/openfern"
-                    ariaLabel="See more about Open Fern Studio project"
-                  >
-                    See More
-                  </Button>
-                </div>
-              </div>
-              <div className="w-full lg:w-7/12 order-1 lg:order-2">
-                <Link href="/work/openfern">
-                  <div className="w-full rounded-lg overflow-hidden shadow-xl hover:brightness-[0.8] transition">
-                    <BrowserWindowHeader />
-                    <div className="relative">
-                      <Image
-                        id="openfern"
-                        alt="Open Fern Studio Website"
-                        src="/images/work/openfern.png"
-                        width={1102}
-                        height={703}
-                        className="w-full h-auto rounded-b-lg"
-                      />
-                    </div>
-                  </div>
-                </Link>
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      <section
-        id="how-i-work"
-        className="pb-32 max-md:pb-16 bg-theme-bg-light dark:bg-theme-bg-dark text-theme-text-light dark:text-theme-text-dark"
-      >
+      <section id="how-i-work" className="py-16 max-md:py-10">
         <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
           <h2 className="text-2xl font-semibold mb-8 font-ibmPlexMono">
             How I work
           </h2>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 list-none">
-            {howIWork.map((item) => (
-              <li
-                key={item.title}
-                className="bg-gray-100 dark:bg-white/5 p-5 sm:p-6 rounded-xl"
-              >
-                <h3 className="font-semibold text-lg mb-1">{item.title}</h3>
-                <p className="opacity-70">{item.text}</p>
+            {howIWork.map((item, i) => (
+              <li key={item.title}>
+                <Reveal
+                  delay={(i % 2) * 80}
+                  className="h-full bg-gray-100 dark:bg-white/5 p-5 sm:p-6 rounded-xl"
+                >
+                  <h3 className="font-semibold text-lg mb-1">{item.title}</h3>
+                  <p className="opacity-70">{item.text}</p>
+                </Reveal>
               </li>
             ))}
           </ul>
-          <p className="mt-10 text-sm opacity-70 font-ibmPlexMono">
+        </div>
+      </section>
+
+      <section id="experience" className="py-16 max-md:py-10">
+        <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+          <h2 className="text-2xl font-semibold mb-10 font-ibmPlexMono max-w-5xl mx-auto">
+            Experience
+          </h2>
+          <div className="space-y-20 max-md:space-y-12">
+            <ExperienceCard
+              title="Serval"
+              role="AI Systems Engineer · Independent"
+              dates="Dec 2026 - Present"
+              href="/work/serval"
+              media={
+                <BrowserFrame>
+                  <Image
+                    alt="Serval website"
+                    src="/images/work/serval.png"
+                    width={1440}
+                    height={810}
+                    className="w-full h-auto"
+                  />
+                </BrowserFrame>
+              }
+            >
+              Building my own products with agentic workflows. Serval is a
+              Chrome and Firefox extension that counts the hours of a language
+              you actually listened to. A specialised speech model identifies
+              the spoken language on the device across 105 languages, with no
+              server and no account.
+            </ExperienceCard>
+
+            <ExperienceCard
+              title="Oxford Compass"
+              role="AI Systems Engineer · Compute and Cultivate"
+              dates="2026"
+              href="/work/oxfordCompass"
+              flip
+              media={
+                <BrowserFrame>
+                  <Image
+                    alt="Oxford Compass website"
+                    src="/images/work/oxfordcompass.png"
+                    width={1440}
+                    height={810}
+                    className="w-full h-auto"
+                  />
+                </BrowserFrame>
+              }
+            >
+              Built automated data collection across hundreds of sources for a
+              local events aggregator, in a two-person team. The pipeline
+              pairs AI agents with specialised models chosen for each job,
+              with monitoring that keeps it running and CI with end-to-end
+              tests.
+            </ExperienceCard>
+
+            <ExperienceCard
+              title="Vocabo"
+              role="Full Stack Developer · Compute and Cultivate"
+              dates="Apr 2024 - Dec 2026"
+              href="/work/vocabo"
+              media={
+                <BrowserFrame>
+                  <div className="relative aspect-video overflow-hidden">
+                    <VocaboMiniWebsite />
+                  </div>
+                </BrowserFrame>
+              }
+            >
+              Sole developer on a Chrome extension for vocabulary learning:{" "}
+              {stats.users} users, {stats.rating.toFixed(1)}★, 249+ languages.
+              Express.js backend on Google App Engine, a pnpm and Turborepo
+              monorepo, and PostHog and Search Console connected to the
+              codebase through MCP.
+            </ExperienceCard>
+
+            <ExperienceCard
+              title="Field engineering app"
+              role="React Native Developer · Compute and Cultivate"
+              dates="Contract · Jan 2025 - Jan 2026"
+              flip
+              media={
+                <FieldAppMock />
+              }
+            >
+              Developed a React Native mobile application for field engineers,
+              significantly improving site visit efficiency and data
+              management.
+            </ExperienceCard>
+
+            <ExperienceCard
+              title="Open Fern Studio"
+              role="Front End Developer · Contract"
+              dates="Feb 2024 - Apr 2024"
+              href="/work/openfern"
+              media={
+                <BrowserFrame>
+                  <Image
+                    alt="Open Fern Studio website"
+                    src="/images/work/openfern.png"
+                    width={1102}
+                    height={703}
+                    className="w-full h-auto"
+                  />
+                </BrowserFrame>
+              }
+            >
+              Created a responsive and SEO-optimized business website with
+              modern design and animations for a social media marketing
+              agency.
+            </ExperienceCard>
+          </div>
+
+          <p className="mt-16 max-md:mt-10 text-sm opacity-70 font-ibmPlexMono max-w-5xl mx-auto">
             Earlier work:{" "}
             {earlierWorkLinksData.map((link, i) => (
               <span key={link.text}>
@@ -428,21 +268,7 @@ function HomePage() {
 
       <ContactSection />
 
-      <button
-        onClick={scrollToTop}
-        className={`fixed bottom-8 right-8 p-3 rounded-full bg-theme-bg-light dark:bg-white/10 text-theme-text-light dark:text-theme-text-dark hover:bg-gray-200 dark:hover:bg-white/20 shadow-lg transition-all scale-90 z-50
-          ${
-            showScrollTop
-              ? "opacity-70 translate-y-0"
-              : "opacity-0 translate-y-20 pointer-events-none"
-          }
-        `}
-        aria-label="Scroll to top"
-      >
-        <FaArrowUp size={16} aria-hidden="true" />
-      </button>
+      <ScrollTopButton />
     </>
   );
 }
-
-export default HomePage;

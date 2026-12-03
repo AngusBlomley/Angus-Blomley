@@ -1,5 +1,4 @@
 import { ThemeProvider } from "@/contexts/theme";
-import { LanguageProvider } from "@/contexts/language";
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Inter } from "next/font/google";
 import Header from "@/components/common/header";
@@ -100,11 +99,9 @@ export default function RootLayout({
       </head>
       <body className={inter.className}>
         <ThemeProvider>
-          <LanguageProvider>
             <Header />
             {children}
             <Footer />
-          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

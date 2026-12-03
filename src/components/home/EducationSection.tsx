@@ -1,43 +1,14 @@
-"use client";
-
-import { useRef } from "react";
-import { motion, useInView, Variants } from "framer-motion";
+import { Reveal } from "@/components/common/Reveal";
 import Image from "next/image";
 
 export function EducationSection() {
-  const eduRef = useRef(null);
-  const eduInView = useInView(eduRef, { once: true, amount: 0.2 });
-
-  const parentVariants: Variants = {
-    hidden: {},
-    show: {
-      transition: {
-        staggerChildren: 0.25,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const blockVariants: Variants = {
-    hidden: { opacity: 0, y: 60 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
-  };
-
   return (
-    <motion.section
-      id="education"
-      className="overflow-x-hidden text-neutral-800"
-      ref={eduRef}
-      variants={parentVariants}
-      initial="hidden"
-      animate={eduInView ? "show" : "hidden"}
-    >
-      <div className="py-32 max-md:py-20 bg-neutral-300">
+    <section id="education" className="overflow-x-hidden text-neutral-800">
+      <div className="py-16 max-md:py-10 bg-neutral-300">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
           <div className="grid grid-cols-2 max-md:grid-cols-1 gap-y-16 gap-x-20 max-xl:gap-x-12 max-md:gap-y-12 items-center">
-            <motion.div
-              variants={blockVariants}
-              className="mb-12 max-md:mb-0 rounded-lg flex flex-col justify-center min-h-[340px] items-end max-md:items-start"
+            <Reveal
+              className="rounded-lg flex flex-col justify-center min-h-[240px] items-end max-md:items-start"
             >
               <div className="w-full max-w-xl">
                 <h3 className="text-2xl font-semibold mb-4">
@@ -82,29 +53,27 @@ export function EducationSection() {
                   </div>
                 </div>
               </div>
-            </motion.div>
-            <motion.div
-              variants={blockVariants}
-              className="relative mb-12 flex items-center justify-center min-h-[340px] max-md:justify-start"
+            </Reveal>
+            <Reveal
+              className="relative flex items-center justify-center min-h-[240px] max-md:justify-start"
             >
               <Image
                 id="graduation"
                 alt="graduation"
                 src="/images/index/graduation.svg"
-                width={500}
-                height={500}
+                width={360}
+                height={360}
                 className="max-w-full h-auto"
               />
-            </motion.div>
+            </Reveal>
           </div>
         </div>
       </div>
-      <div className="w-full bg-neutral-200 py-32 max-md:py-20">
+      <div className="w-full bg-neutral-200 py-16 max-md:py-10">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
           <div className="grid grid-cols-2 max-md:grid-cols-1 gap-y-16 gap-x-20 max-xl:gap-x-12 max-md:gap-y-12 items-center">
-            <motion.div
-              variants={blockVariants}
-              className="rounded-lg flex flex-col justify-center min-h-[340px]"
+            <Reveal
+              className="rounded-lg flex flex-col justify-center min-h-[240px]"
             >
               <div className="w-full max-w-xl">
                 <h3 className="text-2xl font-semibold mb-4">
@@ -134,23 +103,22 @@ export function EducationSection() {
                   </div>
                 </div>
               </div>
-            </motion.div>
-            <motion.div
-              variants={blockVariants}
-              className="relative flex items-center justify-end min-h-[340px]"
+            </Reveal>
+            <Reveal
+              className="relative flex items-center justify-end min-h-[240px]"
             >
               <Image
                 id="computer"
                 alt="Computer"
                 src="/images/index/computer.svg"
-                width={500}
-                height={500}
+                width={360}
+                height={360}
                 className="max-w-full h-auto -rotate-45"
               />
-            </motion.div>
+            </Reveal>
           </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

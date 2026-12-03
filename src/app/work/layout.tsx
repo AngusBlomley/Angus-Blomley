@@ -3,22 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import { projects } from "@/constants";
 
-interface Project {
-  slug: string;
-  title: string;
-}
-
-const projects: Project[] = [
-  { slug: "serval", title: "Serval" },
-  { slug: "oxfordCompass", title: "Oxford Compass" },
-  { slug: "vocabo", title: "Vocabo" },
-  { slug: "openfern", title: "Open Fern Studio" },
-  { slug: "stringBox", title: "String Box" },
-  { slug: "fmp", title: "Final Major Project" },
-  { slug: "meetly", title: "Meetly" },
-  { slug: "beFirst", title: "Be First" },
-];
 
 function ProjectNavigation() {
   const pathname = usePathname();

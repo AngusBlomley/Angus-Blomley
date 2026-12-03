@@ -1,3 +1,5 @@
+import { unstable_cache } from "next/cache";
+
 export type CWSReview = {
   name: string;
   rating: number;
@@ -39,9 +41,9 @@ export const FALLBACK_REVIEWS: CWSReview[] = [
 ];
 
 export const FALLBACK_STATS: ChromeStoreStats = {
-  users: 100,
-  rating: 4.9,
-  ratingCount: 8,
+  users: 850,
+  rating: 4.7,
+  ratingCount: 29,
   reviews: FALLBACK_REVIEWS,
 };
 
@@ -147,3 +149,20 @@ export async function fetchChromeStoreStats(): Promise<ChromeStoreStats> {
     clearTimeout(timeoutId);
   }
 }
+
+/**
+ * The stats for server components: fetched on the server and cached for a
+ * day, with the fallback when the store can't be reached.
+ */
+export const getChromeStoreStats = unstable_cache(
+  async (): Promise<ChromeStoreStats> => {
+    try {
+      return await fetchChromeStoreStats();
+    } catch (err) {
+      console.error("Failed to fetch Chrome Store stats:", err);
+      return FALLBACK_STATS;
+    }
+  },
+  ["chrome-store-stats"],
+  { revalidate: 86400 }
+);
