@@ -4,13 +4,13 @@ import { FlowLabel, FlowNode, FlowPanel, Packet, Wire } from "./flow";
 const LOOP = 10;
 const sources = [60, 104, 148, 192, 236].map((y, i) => ({
   y,
-  path: `M 62 ${y} C 110 ${y}, 120 148, 158 148`,
+  path: `M 62 ${y} L 110 ${y} L 110 148 L 162 148`,
   start: i * 0.45,
 }));
-const TO_MODELS = "M 242 148 L 318 148";
-const TO_SITE = "M 402 148 L 478 148";
-const WATCH = "M 200 252 C 200 285, 240 262, 274 279";
-const REPAIR = "M 326 279 C 350 262, 372 280, 372 252";
+const TO_MODELS = "M 238 148 L 322 148";
+const TO_SITE = "M 398 148 L 482 148";
+const WATCH = "M 200 236 L 200 306 L 248 306";
+const REPAIR = "M 312 306 L 360 306 L 360 238";
 
 /** Oxford Compass's pipeline, at a high level. */
 export function OxfordCompassFlow() {
@@ -24,18 +24,18 @@ export function OxfordCompassFlow() {
       <Wire d={WATCH} />
       <Wire d={REPAIR} />
 
-      <g fill="currentColor" fillOpacity="0.55">
+      <g fill="currentColor" fillOpacity="0.6">
         {sources.map((s) => (
-          <rect key={s.y} x="34" y={s.y - 11} width="28" height="22" rx="5" />
+          <rect key={s.y} x="36" y={s.y - 10} width="26" height="20" />
         ))}
       </g>
-      <FlowLabel x={24} y={282} anchor="start">Hundreds of</FlowLabel>
-      <FlowLabel x={24} y={302} anchor="start">local sources</FlowLabel>
+      <FlowLabel x={36} y={282} anchor="start">Hundreds of</FlowLabel>
+      <FlowLabel x={36} y={298} anchor="start">local sources</FlowLabel>
 
       <FlowNode x={200} y={148} icon={FaDownload} label="Collection" sub="automated" />
       <FlowNode x={360} y={148} icon={FaMicrochip} label="Specialised models" sub="one per job" accent />
       <FlowNode x={520} y={148} icon={FaRegCalendarAlt} label="Events site" sub="oxfordcompass.org" />
-      <FlowNode x={300} y={304} r={36} icon={FaRobot} label="AI agents" sub="monitor and repair" side="right" />
+      <FlowNode x={280} y={306} r={30} icon={FaRobot} label="AI agents" sub="monitor and repair" />
 
       {sources.map((s) => (
         <Packet key={s.y} loop={LOOP} path={s.path} from={s.start} to={s.start + 1.5} />

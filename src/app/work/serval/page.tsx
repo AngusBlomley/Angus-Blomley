@@ -35,7 +35,7 @@ export default function Serval() {
           <ProjectSection title="How It Works">
             <ul className="list-disc ml-5 space-y-1">
               <li><strong>Honest counting:</strong> time comes from the video itself, so ads, pauses, seeking and buffering are left out, and a hidden tab still counts.</li>
-              <li><strong>Language detection on the device:</strong> a speech language-identification model runs inside the extension with ONNX Runtime and WebAssembly. It covers 105 languages, and no audio leaves the machine.</li>
+              <li><strong>Language detection on the device:</strong> a very small speech model, about 22 MB, ships inside the extension and runs with ONNX Runtime and WebAssembly. It covers 105 languages, needs no separate download, and no audio leaves the machine.</li>
               <li><strong>One panel:</strong> a React side panel with today, progress over time, streaks and settings.</li>
               <li><strong>Your data stays yours:</strong> history lives in the browser, with backup, restore and CSV export.</li>
             </ul>

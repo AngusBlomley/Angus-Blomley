@@ -160,9 +160,9 @@ export default async function HomePage() {
             >
               Building my own products with agentic workflows. Serval is a
               Chrome and Firefox extension that counts the hours of a language
-              you actually listened to. A specialised speech model identifies
-              the spoken language on the device across 105 languages, with no
-              server and no account.
+              you actually listened to. A very small specialised speech model
+              (22 MB) identifies the spoken language on the device across 105
+              languages, with no server and no account.
             </ExperienceCard>
 
             <ExperienceCard
