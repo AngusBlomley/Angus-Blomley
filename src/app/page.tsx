@@ -12,7 +12,8 @@ import { BrowserFrame, ExperienceCard } from "@/components/home/ExperienceCard";
 import { Reveal } from "@/components/common/Reveal";
 import { ScrollTopButton } from "@/components/common/ScrollTopButton";
 import { VocaboMiniWebsite } from "@/components/work/VocaboMiniWebsite";
-import { FieldAppMock } from "@/components/work/FieldAppMock";
+import { FieldAppPanel } from "@/components/work/FieldAppPanel";
+import { Timeline } from "@/components/home/Timeline";
 import { getChromeStoreStats } from "@/lib/chromeStoreStats";
 
 // Rebuilt at most once a day, so the Vocabo figures stay current.
@@ -136,10 +137,10 @@ export default async function HomePage() {
 
       <section id="experience" className="py-16 max-md:py-10">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
-          <h2 className="text-2xl font-semibold mb-10 font-ibmPlexMono max-w-5xl mx-auto">
+          <h2 className="text-2xl font-semibold mb-10 font-ibmPlexMono">
             Experience
           </h2>
-          <div className="space-y-20 max-md:space-y-12">
+          <Timeline>
             <ExperienceCard
               title="Serval"
               role="AI Systems Engineer · Independent"
@@ -169,7 +170,6 @@ export default async function HomePage() {
               role="AI Systems Engineer · Compute and Cultivate"
               dates="2026"
               href="/work/oxfordCompass"
-              flip
               media={
                 <BrowserFrame>
                   <Image
@@ -211,16 +211,17 @@ export default async function HomePage() {
 
             <ExperienceCard
               title="Field engineering app"
-              role="React Native Developer · Compute and Cultivate"
-              dates="Contract · Jan 2025 - Jan 2026"
-              flip
+              role="React Native Developer · Compute and Cultivate · Contract"
+              dates="Jan 2025 - Jan 2026"
               media={
-                <FieldAppMock />
+                <FieldAppPanel />
               }
             >
-              Developed a React Native mobile application for field engineers,
-              significantly improving site visit efficiency and data
-              management.
+              A React Native tablet app that 40+ field engineers use on site
+              visits. It replaced paperwork with one flow on the device: job
+              details, task checklists, risk assessments, timesheets, photos
+              and customer sign-off, sent back to the office when the visit
+              is done.
             </ExperienceCard>
 
             <ExperienceCard
@@ -244,9 +245,9 @@ export default async function HomePage() {
               modern design and animations for a social media marketing
               agency.
             </ExperienceCard>
-          </div>
+          </Timeline>
 
-          <p className="mt-16 max-md:mt-10 text-sm opacity-70 font-ibmPlexMono max-w-5xl mx-auto">
+          <p className="mt-16 max-md:mt-10 text-sm opacity-70 font-ibmPlexMono pl-10 lg:pl-16">
             Earlier work:{" "}
             {earlierWorkLinksData.map((link, i) => (
               <span key={link.text}>
