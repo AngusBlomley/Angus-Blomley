@@ -6,7 +6,6 @@ import { FaArrowUp, FaExternalLinkAlt } from "react-icons/fa";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ascii,
   workLinksData,
   earlierWorkLinksData,
   profileLinksData,
@@ -16,7 +15,6 @@ import { EducationSection } from "@/components/home/EducationSection";
 import { ContactSection } from "@/components/home/ContactSection";
 import { BrowserWindowHeader } from "@/components/common/BrowserWindowHeader";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
-import { useAsciiAnimation } from "@/hooks/useAsciiAnimation";
 import { VocaboMiniWebsite } from "@/components/work/VocaboMiniWebsite";
 
 const howIWork = [
@@ -41,7 +39,6 @@ const howIWork = [
 function HomePage() {
   // Custom hooks
   const { showScrollTop, scrollToTop } = useScrollToTop();
-  const displayedText = useAsciiAnimation(ascii);
 
   const [chromeUsers, setChromeUsers] = useState<number | null>(null);
   const [chromeRating, setChromeRating] = useState<number | null>(null);
@@ -144,16 +141,15 @@ function HomePage() {
                 ))}
               </div>
             </div>
-            <div className="mx-auto max-lg:mt-5 max-lg:mb-5 max-md:row-start-2 overflow-hidden">
-              <pre
-                id="text"
-                className="whitespace-pre font-mono text-[10px] leading-[10px] tracking-normal transform-none w-[500px] h-[500px] max-xl:text-[8px] max-xl:leading-[8px] max-xl:w-[400px] max-xl:h-[400px] max-lg:w-[350px] max-lg:h-[350px] max-sm:w-[250px] max-sm:h-[250px] max-lg:text-[7px] max-lg:leading-[7px] max-sm:leading-[5px] max-sm:text-[5px]"
-                aria-hidden="true"
-              >
-                <p className="text-wrap bg-[#121212] text-white">
-                  {displayedText}
-                </p>
-              </pre>
+            <div className="mx-auto max-lg:mt-5 max-lg:mb-5 max-md:row-start-2">
+              <Image
+                src="/images/index/hero.jpg"
+                alt="Angus Blomley"
+                width={760}
+                height={760}
+                priority
+                className="rounded-2xl shadow-xl object-cover w-[420px] h-[420px] max-xl:w-[360px] max-xl:h-[360px] max-sm:w-64 max-sm:h-64"
+              />
             </div>
           </article>
         </main>
