@@ -16,7 +16,6 @@ import { ContactSection } from "@/components/home/ContactSection";
 import { BrowserWindowHeader } from "@/components/common/BrowserWindowHeader";
 import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { VocaboMiniWebsite } from "@/components/work/VocaboMiniWebsite";
-import { PhoneWireframe } from "@/components/work/PhoneWireframe";
 
 const howIWork = [
   {
@@ -311,7 +310,15 @@ function HomePage() {
               className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center"
             >
               <div className="w-full lg:w-7/12">
-                <PhoneWireframe />
+                <div className="mx-auto w-full max-w-sm rounded-2xl overflow-hidden border-[6px] border-gray-800 dark:border-gray-600 shadow-xl">
+                  <Image
+                    alt="Timesheet screen from the field engineering app"
+                    src="/images/work/field-app.png"
+                    width={1000}
+                    height={1100}
+                    className="w-full h-auto"
+                  />
+                </div>
               </div>
               <div className="w-full lg:w-5/12 lg:pl-4 max-w-xl mt-8 lg:mt-0">
                 <h3 className="text-2xl font-semibold mb-2">
