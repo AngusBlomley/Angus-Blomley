@@ -47,67 +47,71 @@ export default async function HomePage() {
   return (
     <>
       <section
-        className="section flex lg:mt-12 justify-center lg:items-center w-full lg:min-h-[80vh]"
+        className="flex items-center w-full pt-28 pb-10 lg:min-h-[78vh]"
         aria-label="Introduction"
       >
-        <main className="max-lg:mt-20 max-lg:w-screen max-sm:w-full max-lg:px-4">
-          <article className="grid grid-cols-2 max-md:grid-cols-1 gap-x-8">
-            <div className="max-md:mx-auto max-md:w-96 max-sm:w-72">
-              <h1 className="font-ibmPlexMono italic mb-2 text-xl md:text-2xl">
+        <main className="container mx-auto px-4 sm:px-6 max-w-5xl">
+          <article className="flex flex-col-reverse md:flex-row md:items-center gap-10 md:gap-16">
+            <div className="flex-1 min-w-0">
+              <p className="font-ibmPlexMono text-sm tracking-wide uppercase opacity-60 mb-3">
+                AI Systems Engineer
+              </p>
+              <h1 className="font-ibmPlexMono italic text-4xl sm:text-5xl lg:text-6xl font-semibold mb-5">
                 Angus Blomley
               </h1>
-              <h2 className="w-full mb-4 text-lg opacity-80">
-                AI Systems Engineer
-              </h2>
-              <p className="mb-5 max-w-sm text-[0.95em] opacity-80">
+              <p className="mb-7 max-w-md text-lg opacity-80">
                 I build AI systems that pair agents with specialised models,
                 and the full-stack products around them.
               </p>
               <Link
                 href="/#contact"
-                className="inline-flex items-center mb-8 px-5 py-2.5 rounded-md text-sm font-medium bg-theme-text-light text-theme-bg-light dark:bg-theme-text-dark dark:text-theme-bg-dark hover:opacity-85 transition-opacity"
+                className="inline-flex items-center mb-9 px-5 py-2.5 rounded-md text-sm font-medium bg-theme-text-light text-theme-bg-light dark:bg-theme-text-dark dark:text-theme-bg-dark hover:opacity-85 transition-opacity"
               >
                 Available for contract work
               </Link>
 
-              <div id="links" className="grid grid-cols-1 mb-12">
-                <h3 className="font-ibmPlexMono mb-2">Work:</h3>
-                {workLinksData.map((link) => (
-                  <Link
-                    key={link.text}
-                    href={link.href}
-                    className={linkClass}
-                    aria-label={link.ariaLabel}
-                  >
-                    - {link.text}
-                  </Link>
-                ))}
+              <div id="links" className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 items-baseline text-sm">
+                <h2 className="font-ibmPlexMono opacity-60">Work</h2>
+                <div className="flex flex-wrap gap-x-5 gap-y-1">
+                  {workLinksData.map((link) => (
+                    <Link
+                      key={link.text}
+                      href={link.href}
+                      className={linkClass}
+                      aria-label={link.ariaLabel}
+                    >
+                      {link.text}
+                    </Link>
+                  ))}
+                </div>
 
-                <h3 className="font-ibmPlexMono mt-3 mb-1">Profiles:</h3>
-                {profileLinksData.map((link) => (
-                  <a
-                    key={link.text}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`${linkClass} flex items-center gap-1.5`}
-                    aria-label={link.ariaLabel}
-                  >
-                    <FaExternalLinkAlt className="text-[0.7em] opacity-60" aria-hidden="true" />
-                    {link.text}
-                  </a>
-                ))}
+                <h2 className="font-ibmPlexMono opacity-60">Profiles</h2>
+                <div className="flex flex-wrap gap-x-5 gap-y-1">
+                  {profileLinksData.map((link) => (
+                    <a
+                      key={link.text}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${linkClass} flex items-center gap-1.5`}
+                      aria-label={link.ariaLabel}
+                    >
+                      <FaExternalLinkAlt className="text-[0.7em] opacity-60" aria-hidden="true" />
+                      {link.text}
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
-            <div className="mx-auto max-lg:mt-5 max-lg:mb-5 max-md:row-start-2">
+            <div className="flex-none max-md:pl-2">
               <Image
                 src="/images/index/hero.jpg"
                 alt="Angus Blomley"
                 width={1080}
                 height={1078}
                 priority
-                sizes="(max-width: 640px) 256px, 420px"
-                className="rounded-2xl shadow-xl object-cover w-[420px] h-[420px] max-xl:w-[360px] max-xl:h-[360px] max-sm:w-64 max-sm:h-64"
+                sizes="(max-width: 768px) 176px, 320px"
+                className="rounded-full object-cover w-44 h-44 md:w-64 md:h-64 lg:w-80 lg:h-80 ring-1 ring-black/10 dark:ring-white/15 ring-offset-8 ring-offset-theme-bg-light dark:ring-offset-theme-bg-dark"
               />
             </div>
           </article>
