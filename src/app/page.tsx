@@ -105,10 +105,10 @@ export default async function HomePage() {
             </div>
             <div className="flex-none max-md:pl-2">
               <Image
-                src="/images/index/hero.jpg"
+                src="/images/about/portrait.jpeg"
                 alt="Angus Blomley"
-                width={1080}
-                height={1078}
+                width={460}
+                height={460}
                 priority
                 sizes="(max-width: 768px) 176px, 320px"
                 className="rounded-full object-cover w-44 h-44 md:w-64 md:h-64 lg:w-80 lg:h-80 ring-1 ring-black/10 dark:ring-white/15 ring-offset-8 ring-offset-theme-bg-light dark:ring-offset-theme-bg-dark"
