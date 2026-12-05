@@ -12,7 +12,6 @@ export default function OpenFern() {
     <ProjectPage
       title="Open Fern Studio - Marketing Agency Website"
       links={[
-        { href: "https://openfern.studio", label: "Live Site", kind: "live" },
         { href: "https://github.com/AngusBlomley/open-fern-studio", label: "GitHub", kind: "github" },
       ]}
       media={
@@ -28,8 +27,13 @@ export default function OpenFern() {
               <p>
                 Built a professional website for Open Fern Studio, a social media
                 marketing agency specializing in video content creation. The site
-                serves as their primary client-facing platform, showcasing their
+                served as their primary client-facing platform, showcasing their
                 portfolio and services with modern design and smooth animations.
+              </p>
+              <p className="mt-4">
+                Hand-coded from scratch in Next.js and Tailwind, with no template
+                or site builder. The site has since been taken offline, but the
+                full source is on GitHub.
               </p>
             </ProjectSection>
 
