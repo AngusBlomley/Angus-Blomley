@@ -5,7 +5,7 @@ import { Reveal } from "@/components/common/Reveal";
 const education = [
   {
     school: "Ravensbourne University London",
-    award: "BSc (Hons) Broadcast Engineering · 2:1",
+    award: "BEng (Hons) Broadcast Engineering · 2:1",
     dates: "Sep 2021 - Apr 2024",
     logo: { src: "/images/index/ravensbourne-black.png", width: 4725, height: 1170 },
     courses: [

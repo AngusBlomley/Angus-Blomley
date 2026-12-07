@@ -196,7 +196,7 @@ export default async function HomePage() {
             <ExperienceCard
               title="Vocabo"
               role="Full Stack Developer · Compute and Cultivate"
-              dates="Apr 2024 - Dec 2026"
+              dates="May 2024 - Nov 2026"
               href="/work/vocabo"
               media={
                 <BrowserFrame>
