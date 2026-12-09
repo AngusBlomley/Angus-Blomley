@@ -5,8 +5,10 @@ import Link from "next/link";
 import { useTheme } from "@/contexts/theme";
 import { FaGithub, FaLinkedin, FaSun, FaMoon, FaExternalLinkAlt, FaPhoneAlt } from "react-icons/fa";
 import { PHONE, PHONE_LINK } from "@/lib/business";
+import { usePathname } from "next/navigation";
 import {
-  sectionsDataConstants,
+  menus,
+  siteAreaFor,
   iconMap,
   handleResumeClick as resumeAction,
 } from "../../constants";
@@ -14,6 +16,9 @@ import type { SectionConstant } from "../../constants";
 
 function Header(): JSX.Element {
   const { isDarkMode, toggleTheme } = useTheme();
+  // Which half of the site this page belongs to decides the menu.
+  const area = siteAreaFor(usePathname());
+  const sections = menus[area];
   const [menuVisible, setMenuVisible] = useState<boolean>(false);
   const [workSublinksVisible, setWorkSublinksVisible] =
     useState<boolean>(false);
@@ -61,12 +66,12 @@ function Header(): JSX.Element {
 
   return (
     <>
-      <header className="fixed font-ibmPlexMono italic flex justify-center w-full top-0 z-50 p-4 max-lg:p-4 bg-theme-bg-light dark:bg-theme-bg-dark text-theme-text-light dark:text-theme-text-dark">
+      <header className="fixed font-ibmPlexMono text-sm flex justify-center w-full top-0 z-50 py-5 px-4 bg-theme-bg-light dark:bg-theme-bg-dark text-theme-text-light dark:text-theme-text-dark">
         <div className="flex w-10/12 items-center justify-between max-lg:w-full">
           <Link href="/" passHref>
             <h2
               id="logo"
-              className="text-3xl font-rubik font-bold opacity-75 hover:opacity-100 cursor-pointer no-underline"
+              className="text-3xl font-rubik font-bold italic opacity-75 hover:opacity-100 cursor-pointer no-underline"
             >
               AB
             </h2>
@@ -75,7 +80,7 @@ function Header(): JSX.Element {
             className="hidden lg:flex items-center"
             aria-label="Main navigation"
           >
-            {sectionsDataConstants.map((section: SectionConstant) => {
+            {sections.map((section: SectionConstant) => {
               const actionToPerform =
                 section.actionIdentifier === "handleResumeClick"
                   ? resumeAction
@@ -120,15 +125,19 @@ function Header(): JSX.Element {
                 </div>
               );
             })}
+            {area !== "contract" && (
             <a
               href={PHONE_LINK}
               className="inline-flex items-center gap-2 bg-inherit opacity-75 p-1 px-3 no-underline hover:opacity-100 hover:bg-white/10 dark:hover:bg-white/20 rounded-md whitespace-nowrap"
               aria-label={`Call ${PHONE}`}
             >
               <FaPhoneAlt aria-hidden="true" className="text-[0.8em]" />
-              <span className="hidden xl:inline">{PHONE}</span>
+              <span>{PHONE}</span>
             </a>
+            )}
             <div className="flex items-center">
+              {area !== "local" && (
+                <>
               <a
                 href="https://github.com/AngusBlomley"
                 target="_blank"
@@ -149,6 +158,8 @@ function Header(): JSX.Element {
                 <FaLinkedin aria-hidden="true" />
                 <span className="sr-only">LinkedIn profile</span>
               </a>
+                </>
+              )}
               <button
                 onClick={toggleTheme}
                 className="inline-block bg-inherit opacity-75 p-2 px-3 hover:opacity-100 hover:bg-white/10 dark:hover:bg-white/20 rounded-md"
@@ -162,6 +173,7 @@ function Header(): JSX.Element {
           </nav>
 
           <div className="lg:hidden flex items-center gap-4">
+            {area !== "contract" && (
             <a
               href={PHONE_LINK}
               className="inline-flex items-center gap-2 text-sm opacity-75 hover:opacity-100 no-underline whitespace-nowrap"
@@ -170,6 +182,7 @@ function Header(): JSX.Element {
               <FaPhoneAlt aria-hidden="true" className="text-[0.8em]" />
               {PHONE}
             </a>
+            )}
             <div
               id="togglebutton"
               onClick={toggleMenu}
@@ -198,7 +211,7 @@ function Header(): JSX.Element {
               &#x2715;
             </button>
             <ul className="w-full mt-20 text-xl list-none">
-              {sectionsDataConstants.map((section: SectionConstant) => {
+              {sections.map((section: SectionConstant) => {
                 const currentIcon = iconMap[section.iconIdentifier];
                 const actionToPerform =
                   section.actionIdentifier === "handleResumeClick"

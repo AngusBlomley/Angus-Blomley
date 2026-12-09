@@ -30,6 +30,7 @@ import {
 } from "react-icons/fa";
 import { ContactSection } from "@/components/home/ContactSection";
 import { Reveal } from "@/components/common/Reveal";
+import { BrowserWindowHeader } from "@/components/common/BrowserWindowHeader";
 import { FieldAppPanel } from "@/components/work/FieldAppPanel";
 import { VocaboMiniWebsite } from "@/components/work/VocaboMiniWebsite";
 import { getChromeStoreStats } from "@/lib/chromeStoreStats";
@@ -43,23 +44,26 @@ import {
   Section,
   eyebrow,
   primaryButton,
-  secondaryButton,
 } from "@/components/websites/parts";
 
 // Rebuilt at most once a day, so the Vocabo preview's rating stays current.
 export const revalidate = 86400;
 
+/** A plain underlined link, used where a button would be too loud. */
+const textLink =
+  "inline-flex items-center whitespace-nowrap text-sm font-medium underline underline-offset-4 decoration-black/30 dark:decoration-white/40 hover:decoration-current";
+
 const PAGE_URL = `${SITE_URL}/websites`;
 
 export const metadata: Metadata = {
-  title: "Web design and SEO in Bangor, Northern Ireland · Angus Blomley",
+  title: "Web design and SEO in Bangor, Co. Down · Angus Blomley",
   description:
-    "Websites for local businesses, built to be found on Google. Web design and SEO by a developer living in Bangor, Northern Ireland. One fixed price agreed before work starts, and you own the domain.",
+    "Websites for local businesses, built to be found on Google. Web design and SEO by a developer living in Bangor, Co. Down, Northern Ireland. One fixed price agreed before work starts, and you own the domain.",
   keywords:
-    "web design Bangor, SEO Bangor Northern Ireland, web designer Bangor, website design North Down, small business website Belfast, local SEO Northern Ireland",
+    "web design Bangor, SEO Bangor Northern Ireland, web designer Bangor, website design County Down, small business website Belfast, local SEO Northern Ireland",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Web design and SEO in Bangor, Northern Ireland",
+    title: "Web design and SEO in Bangor, Co. Down",
     description:
       "Websites for local businesses, built to be found on Google. One fixed price agreed before work starts.",
     url: PAGE_URL,
@@ -149,7 +153,7 @@ const structuredData = [
     "@type": "Service",
     name: "Web design and SEO for local businesses",
     description:
-      "Fixed-price websites and search engine optimisation for businesses in Bangor, North Down and Belfast.",
+      "Fixed-price websites and search engine optimisation for businesses in Bangor, Co. Down and Belfast.",
     url: PAGE_URL,
     provider: { "@id": `${SITE_URL}/#business` },
     areaServed: AREAS.map((name) => ({ "@type": "City", name })),
@@ -181,9 +185,9 @@ export default async function Websites() {
             <div className="flex flex-col-reverse md:flex-row md:items-center gap-10 md:gap-16">
               <div className="flex-1 min-w-0">
                 <p className={`${eyebrow} mb-3`}>
-                  Web design and SEO · Bangor, Northern Ireland
+                  Web design and SEO · Bangor, Co. Down
                 </p>
-                <h1 className="font-ibmPlexMono italic text-4xl sm:text-5xl font-semibold leading-tight mb-5">
+                <h1 className="font-ibmPlexMono italic text-4xl sm:text-5xl font-medium leading-tight mb-5">
                   Websites built to be found on Google
                 </h1>
                 <p className="mb-7 max-w-lg text-lg opacity-80">
@@ -192,15 +196,9 @@ export default async function Websites() {
                   properly for search, so customers find you when they look
                   for what you do.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <a href="#contact" className={primaryButton}>
+                <a href="#contact" className={primaryButton}>
                     Get a free look at your business online
                   </a>
-                  <a href={PHONE_LINK} className={secondaryButton}>
-                    <FaPhoneAlt aria-hidden="true" className="mr-2 text-xs" />
-                    {PHONE}
-                  </a>
-                </div>
               </div>
               <div className="flex-none max-md:pl-2">
                 <Image
@@ -215,7 +213,7 @@ export default async function Websites() {
               </div>
             </div>
 
-            <ul className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-0 sm:divide-x divide-gray-200 dark:divide-white/10 border-y border-gray-200 dark:border-white/10 py-6">
+            <ul className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-0 sm:divide-x divide-black/[0.07] dark:divide-white/10 border-y border-black/[0.07] dark:border-white/10 py-6">
               {promises.map(({ icon, title, text }) => (
                 <li key={title} className="flex items-center gap-4 sm:px-6 first:sm:pl-0">
                   <IconBadge icon={icon} />
@@ -252,11 +250,11 @@ export default async function Websites() {
           id="example"
           name="Proof"
           title="Sites I've built, and what they did"
-          intro="One for a County Down business, and two with their Google figures. Search figures are from Google Search Console, December 2026."
+          intro="One for a Co. Down business, and two with their Google figures. Search figures are from Google Search Console, December 2026."
         >
-          <div className="space-y-14">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
-              <Reveal>
+          <div className="space-y-24">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-14 items-center">
+              <Reveal className="md:col-span-3">
                 <a
                   href="https://stringbox.co.uk"
                   target="_blank"
@@ -265,40 +263,44 @@ export default async function Websites() {
                   className="block"
                 >
                   <div className="w-full rounded-lg overflow-hidden shadow-xl ring-1 ring-black/10 dark:ring-white/10">
+                    <BrowserWindowHeader />
                     <Image
                       alt="StringBox website home page"
-                      src="/images/work/stringbox.jpg"
+                      src="/images/work/stringbox-home.jpg"
                       width={1440}
-                      height={756}
+                      height={770}
                       className="w-full h-auto"
                     />
                   </div>
                 </a>
               </Reveal>
-              <div>
-                <p className={`${eyebrow} text-xs mb-2`}>A County Down business</p>
+              <div className="md:col-span-2">
+                <p className={`${eyebrow} text-xs mb-2`}>A Co. Down business</p>
                 <p className="font-ibmPlexMono font-semibold text-3xl sm:text-4xl">StringBox</p>
                 <p className="mt-3 opacity-70">
-                  A tennis racquet restringing service in County Down that
+                  A tennis racquet restringing service in Co. Down that
                   takes racquets by post or drop-off. I built the site: what
                   they do, prices, online booking and order tracking, so
                   customers can book without ringing.
                 </p>
-                <div className="mt-5 flex flex-col sm:flex-row gap-3">
+                <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
                   <a
                     href="https://stringbox.co.uk"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={primaryButton}
+                    className={textLink}
                   >
-                    Visit stringbox.co.uk
+                    Visit site
                     <FaExternalLinkAlt aria-hidden="true" className="ml-2 text-xs" />
                   </a>
+                  <Link href="/work/stringBox" className={textLink}>
+                    How it was built
+                  </Link>
                 </div>
               </div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
-              <Reveal className="md:order-2">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-14 items-center">
+              <Reveal className="md:order-2 md:col-span-3">
                 <a
                   href="https://www.oxfordcompass.org"
                   target="_blank"
@@ -307,6 +309,7 @@ export default async function Websites() {
                   className="block"
                 >
                   <div className="w-full rounded-lg overflow-hidden shadow-xl ring-1 ring-black/10 dark:ring-white/10">
+                    <BrowserWindowHeader />
                     <Image
                       alt="Oxford Compass website home page"
                       src="/images/work/oxfordcompass.png"
@@ -317,7 +320,7 @@ export default async function Websites() {
                   </div>
                 </a>
               </Reveal>
-              <div>
+              <div className="md:col-span-2">
                 <p className="font-ibmPlexMono font-semibold text-4xl sm:text-5xl">4,100</p>
                 <p className="mt-1 font-semibold">Google search clicks a month</p>
                 <p className="mt-3 opacity-70">
@@ -326,40 +329,52 @@ export default async function Websites() {
                   Seven months later it appears in Google results 166,000
                   times a month.
                 </p>
-                <div className="mt-5 flex flex-col sm:flex-row gap-3">
+                <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
                   <a
                     href="https://www.oxfordcompass.org"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={secondaryButton}
+                    className={textLink}
                   >
-                    Visit oxfordcompass.org
+                    Visit site
                     <FaExternalLinkAlt aria-hidden="true" className="ml-2 text-xs" />
                   </a>
-                  <Link href="/work/oxfordCompass" className={secondaryButton}>
+                  <Link href="/work/oxfordCompass" className={textLink}>
                     How it was built
                   </Link>
                 </div>
               </div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
-              <Reveal>
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-14 items-center">
+              <Reveal className="md:col-span-3">
                 <div className="w-full rounded-lg overflow-hidden shadow-xl ring-1 ring-black/10 dark:ring-white/10">
+                  <BrowserWindowHeader />
                   <div className="relative aspect-video overflow-hidden">
                     <VocaboMiniWebsite rating={stats.rating} />
                   </div>
                 </div>
               </Reveal>
-              <div>
+              <div className="md:col-span-2">
                 <p className="font-ibmPlexMono font-semibold text-4xl sm:text-5xl">40 → 880</p>
                 <p className="mt-1 font-semibold">Google search clicks a month</p>
                 <p className="mt-3 opacity-70">
-                  <Link href="/work/vocabo" className="underline">
-                    Vocabo
-                  </Link>
-                  , where I was the sole developer, between December 2025 and
+                  Vocabo, where I was the sole developer, between December 2025 and
                   December 2026.
                 </p>
+                <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                  <a
+                    href="https://vocabo.io"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={textLink}
+                  >
+                    Visit site
+                    <FaExternalLinkAlt aria-hidden="true" className="ml-2 text-xs" />
+                  </a>
+                  <Link href="/work/vocabo" className={textLink}>
+                    How it was built
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -371,6 +386,7 @@ export default async function Websites() {
         </Section>
 
         <Section
+          id="trades"
           name="Your trade"
           title="Who I build for"
           intro="Every kind of business is searched for differently, so each of these pages sets out what that trade's website needs. If yours isn't listed, the same approach applies: ring me or send a message."
@@ -380,7 +396,7 @@ export default async function Websites() {
               <li key={trade.slug}>
                 <Link
                   href={`/websites/${trade.slug}`}
-                  className="flex items-center justify-between gap-4 rounded-xl p-5 bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 transition-colors"
+                  className="flex items-center justify-between gap-4 rounded-xl p-5 bg-black/[0.03] dark:bg-white/5 hover:bg-black/[0.06] dark:hover:bg-white/10 transition-colors"
                 >
                   <span className="font-semibold">{trade.heading}</span>
                   <FaArrowRight aria-hidden="true" className="flex-shrink-0 text-sm opacity-60" />
@@ -424,7 +440,7 @@ export default async function Websites() {
 
         <Section name="The price" title="What it costs">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-gray-100 dark:bg-white/5 rounded-xl p-6 sm:p-8">
+            <div className="bg-black/[0.03] dark:bg-white/5 rounded-xl p-6 sm:p-8">
               <h3 className="text-xl font-semibold font-ibmPlexMono">
                 One fixed price, agreed before I start
               </h3>
@@ -437,7 +453,7 @@ export default async function Websites() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-xl p-6 sm:p-8 border border-gray-200 dark:border-white/10">
+            <div className="rounded-xl p-6 sm:p-8 border border-black/[0.07] dark:border-white/10">
               <h3 className="text-xl font-semibold font-ibmPlexMono">
                 Optional care plan
               </h3>
@@ -474,7 +490,7 @@ export default async function Websites() {
         </Section>
 
         <Section name="Before you ask" title="Common questions">
-          <div className="max-w-3xl divide-y divide-gray-200 dark:divide-white/10 border-y border-gray-200 dark:border-white/10">
+          <div className="max-w-3xl divide-y divide-black/[0.07] dark:divide-white/10 border-y border-black/[0.07] dark:border-white/10">
             {questions.map(([question, answer]) => (
               <details key={question} className="group">
                 <summary className="flex items-center justify-between gap-4 cursor-pointer list-none py-5 font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 [&::-webkit-details-marker]:hidden">
@@ -503,7 +519,7 @@ export default async function Websites() {
             {AREAS.map((area) => (
               <li
                 key={area}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-white/5"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/[0.03] dark:bg-white/5"
               >
                 <FaMapMarkerAlt aria-hidden="true" className="opacity-60" />
                 {area}

@@ -11,35 +11,26 @@ const ThemeContext = createContext<ThemeContextType | undefined>(
   undefined
 );
 
+/**
+ * Where a visitor's own choice is remembered. It is only written when they
+ * press the theme button, so everyone who has never pressed it gets the
+ * default, which is light. (The same key is read in layout.tsx before the
+ * page paints.)
+ */
+const STORAGE_KEY = "themeChoice";
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [isDarkMode, setIsDarkMode] = useState<boolean>(true);
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("darkMode");
-      const initialIsDark = saved !== null ? JSON.parse(saved) : true;
-      setIsDarkMode(initialIsDark);
-      if (initialIsDark) {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-    }
+    setIsDarkMode(localStorage.getItem(STORAGE_KEY) === "dark");
   }, []);
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      localStorage.setItem("darkMode", JSON.stringify(isDarkMode));
-      if (isDarkMode) {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-    }
-  }, [isDarkMode]);
-
   const toggleTheme = () => {
-    setIsDarkMode((prev) => !prev);
+    const next = !isDarkMode;
+    setIsDarkMode(next);
+    localStorage.setItem(STORAGE_KEY, next ? "dark" : "light");
+    document.documentElement.classList.toggle("dark", next);
   };
 
   return (

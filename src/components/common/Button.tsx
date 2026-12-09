@@ -28,8 +28,8 @@ const Button: React.FC<ButtonProps> = ({
     inline-flex items-center justify-center
     px-4 py-1.5 rounded-md text-sm
     font-ibmPlexMono
-    border border-gray-300 dark:border-gray-600
-    bg-transparent hover:bg-gray-100 dark:hover:bg-white/10
+    border border-black/15 dark:border-white/20
+    bg-transparent hover:bg-black/[0.04] dark:hover:bg-white/10
     text-theme-text-light dark:text-theme-text-dark
     transition-colors
     ${className}

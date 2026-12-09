@@ -7,6 +7,13 @@ const nextConfig = {
     formats: ['image/webp'],
     minimumCacheTTL: 60,
   },
+  // Pages that have been taken down send visitors to the home page instead of an error.
+  async redirects() {
+    return [
+      { source: "/work/meetly", destination: "/", permanent: true },
+      { source: "/work/openfern", destination: "/", permanent: true },
+    ]
+  },
   async headers() {
     return [
       {

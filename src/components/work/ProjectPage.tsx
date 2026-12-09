@@ -63,11 +63,7 @@ export function ProjectPage({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={link.ariaLabel ?? `${link.label} (opens in a new tab)`}
-                  className={`inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-md shadow-sm transition-colors w-full sm:w-auto focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 ${
-                    i === 0
-                      ? "border border-transparent text-white bg-indigo-600 hover:bg-indigo-700"
-                      : "border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700"
-                  }`}
+                  className={`inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-md shadow-sm transition-colors w-full sm:w-auto focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 border border-transparent text-white bg-green-600 hover:bg-green-700 whitespace-nowrap`}
                 >
                   <Icon className="mr-2 w-4 h-4" aria-hidden="true" />
                   {link.label}
@@ -75,7 +71,7 @@ export function ProjectPage({
               );
             })}
             {privateNote && (
-              <span className="inline-flex items-center justify-center px-4 py-2 border border-gray-300 dark:border-gray-600 text-sm font-medium rounded-md shadow-sm text-gray-400 dark:text-gray-500 bg-gray-100 dark:bg-gray-800 cursor-default w-full sm:w-auto">
+              <span className="inline-flex items-center justify-center px-4 py-2 border border-black/15 dark:border-white/20 text-sm font-medium rounded-md shadow-sm text-gray-400 dark:text-gray-500 bg-gray-100 dark:bg-gray-800 cursor-default w-full sm:w-auto">
                 <FaLock className="mr-2 w-4 h-4" aria-hidden="true" />
                 {privateNote}
               </span>

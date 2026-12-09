@@ -36,57 +36,46 @@ export const projects = [
   { slug: "vocabo", title: "Vocabo", featured: true },
   { slug: "stringBox", title: "String Box", featured: false },
   { slug: "fmp", title: "Final Major Project", featured: false },
-  { slug: "meetly", title: "Meetly", featured: false },
   { slug: "beFirst", title: "Be First", featured: false },
 ];
 
-export const sectionsDataConstants: SectionConstant[] = [
-  {
-    id: "home",
-    name: "Home",
-    iconIdentifier: "FaHome",
-    link: "/",
-  },
-  {
-    id: "websites",
-    name: "Websites",
-    iconIdentifier: "FaGlobe",
-    link: "/websites",
-  },
-  {
-    id: "about",
-    name: "About",
-    iconIdentifier: "FaInfo",
-    link: "/aboutMe",
-  },
-  {
-    id: "experience",
-    name: "Experience",
-    iconIdentifier: "FaBriefcase",
-    link: "/#experience",
-  },
-  {
-    id: "education",
-    name: "Education",
-    iconIdentifier: "FaGraduationCap",
-    link: "/#education",
-  },
-  {
-    id: "work",
-    name: "Work",
-    iconIdentifier: "FaBriefcase",
-    link: "/work/serval",
-    subLinks: projects
-      .filter((p) => p.featured)
-      .map((p) => ({ name: p.title, link: `/work/${p.slug}` })),
-  },
-  {
-    id: "contact",
-    name: "Contact",
-    iconIdentifier: "FaEnvelope",
-    link: "/#contact",
-  },
-];
+const featuredProjectLinks = projects
+  .filter((p) => p.featured)
+  .map((p) => ({ name: p.title, link: `/work/${p.slug}` }));
+
+/**
+ * The site has two halves, and each has its own menu and footer:
+ * "local" is web design for local businesses (/websites and the trade pages),
+ * "contract" is contract development (/contract, /work and /aboutMe).
+ * The home page sits above both and only points to them.
+ */
+export type SiteArea = "home" | "local" | "contract";
+
+export function siteAreaFor(pathname: string | null): SiteArea {
+  if (!pathname || pathname === "/") return "home";
+  return pathname.startsWith("/websites") ? "local" : "contract";
+}
+
+export const menus: Record<SiteArea, SectionConstant[]> = {
+  home: [
+    { id: "websites", name: "Web design", iconIdentifier: "FaGlobe", link: "/websites" },
+    { id: "contract", name: "Contract work", iconIdentifier: "FaBriefcase", link: "/contract" },
+    { id: "contact", name: "Contact", iconIdentifier: "FaEnvelope", link: "#contact" },
+  ],
+  local: [
+    { id: "websites", name: "Web design", iconIdentifier: "FaGlobe", link: "/websites" },
+    { id: "examples", name: "Examples", iconIdentifier: "FaCode", link: "/websites#example" },
+    { id: "how", name: "How it works", iconIdentifier: "FaInfo", link: "/websites#how-it-works" },
+    { id: "contact", name: "Contact", iconIdentifier: "FaEnvelope", link: "#contact" },
+  ],
+  contract: [
+    { id: "contract", name: "Contract work", iconIdentifier: "FaHome", link: "/contract" },
+    { id: "experience", name: "Experience", iconIdentifier: "FaBriefcase", link: "/contract#experience" },
+    { id: "work", name: "Projects", iconIdentifier: "FaCode", link: "/work/serval", subLinks: featuredProjectLinks },
+    { id: "about", name: "About", iconIdentifier: "FaInfo", link: "/aboutMe" },
+    { id: "contact", name: "Contact", iconIdentifier: "FaEnvelope", link: "/contract#contact" },
+  ],
+};
 
 // Mapping from icon identifiers to actual icon components
 export const iconMap: { [key: string]: React.ReactNode } = {
@@ -100,15 +89,14 @@ export const iconMap: { [key: string]: React.ReactNode } = {
   FaGlobe: <FaGlobe />,
 };
 
-// Derive workLinksData from sectionsDataConstants to maintain single source of truth
-export const workLinksData =
-  sectionsDataConstants
-    .find((s) => s.id === "work")
-    ?.subLinks?.map((link) => ({
-      href: link.link,
-      text: link.name,
-      ariaLabel: `View project details about ${link.name}`,
-    })) || [];
+// Featured projects, linked from the top of the contract work page
+export const workLinksData = projects
+  .filter((p) => p.featured)
+  .map((p) => ({
+    href: `/work/${p.slug}`,
+    text: p.title,
+    ariaLabel: `View project details about ${p.title}`,
+  }));
 
 // Older projects: kept as pages, linked from one line on the home page
 export const earlierWorkLinksData = projects

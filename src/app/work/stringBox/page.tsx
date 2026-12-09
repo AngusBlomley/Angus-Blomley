@@ -9,12 +9,12 @@ import {
 import { StringBoxFlow } from "@/components/work/StringBoxFlow";
 
 export const metadata: Metadata = {
-  title: { absolute: "StringBox case study: a booking website for a County Down racquet restringing business" },
+  title: { absolute: "StringBox case study: a booking website for a Co. Down racquet restringing business" },
   description:
     "The website I built for StringBox, a mail-in tennis racquet restringing service: online ordering, prices and string information, built with Next.js.",
   alternates: { canonical: "https://www.angusblomley.com/work/stringBox" },
   openGraph: {
-    title: "StringBox case study: a booking website for a County Down racquet restringing business",
+    title: "StringBox case study: a booking website for a Co. Down racquet restringing business",
     description:
       "The website I built for StringBox, a mail-in tennis racquet restringing service: online ordering, prices and string information, built with Next.js.",
     url: "https://www.angusblomley.com/work/stringBox",

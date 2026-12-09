@@ -27,7 +27,7 @@ export interface ExampleSite {
 export const plumbingExample: ExampleSite = {
   name: "Example Plumbing",
   headline: "Plumbing and heating in Bangor",
-  blurb: "Boilers, bathrooms and repairs. Same-day call-outs across North Down.",
+  blurb: "Boilers, bathrooms and repairs. Same-day call-outs across Co. Down.",
   phoneBlurb: "Boilers, bathrooms and repairs. Same-day call-outs.",
   services: ["Boiler service and repair", "Bathroom refits", "Leaks and emergencies"],
   action: "Call now",
@@ -97,22 +97,21 @@ function ExampleDesktop({ site }: { site: ExampleSite }) {
 
 /**
  * The example site on a current-style phone: thin bezel, pill cut-out, status
- * bar and home bar, turned slightly in 3D. Drawn in code; the business is made up.
+ * bar and home bar, shown straight on. Drawn in code; the business is made up.
  */
 function ExamplePhone({ site }: { site: ExampleSite }) {
   return (
-    <div className="w-[280px]">
-      {/* Turned slightly in 3D; it straightens a little when hovered */}
-      <div className="relative [transform:perspective(1400px)_rotateY(-20deg)_rotateX(8deg)_rotateZ(2deg)] motion-safe:transition-transform motion-safe:duration-500 hover:[transform:perspective(1400px)_rotateY(-8deg)_rotateX(3deg)_rotateZ(0deg)]">
+    <div className="w-[280px] flex-none">
+      <div className="relative">
         {/* Side buttons */}
-        <span aria-hidden="true" className="absolute -left-[3px] top-24 w-[3px] h-7 rounded-l bg-[#a8a39b]" />
-        <span aria-hidden="true" className="absolute -left-[3px] top-36 w-[3px] h-12 rounded-l bg-[#a8a39b]" />
-        <span aria-hidden="true" className="absolute -left-[3px] top-52 w-[3px] h-12 rounded-l bg-[#a8a39b]" />
-        <span aria-hidden="true" className="absolute -right-[3px] top-40 w-[3px] h-20 rounded-r bg-[#a8a39b]" />
-        <span aria-hidden="true" className="absolute -right-[2px] top-[22rem] w-[2px] h-12 rounded-r bg-[#8f8a83]" />
+        <span aria-hidden="true" className="absolute -left-[2px] top-24 w-[2px] h-7 rounded-l bg-[#38383b]" />
+        <span aria-hidden="true" className="absolute -left-[2px] top-36 w-[2px] h-12 rounded-l bg-[#38383b]" />
+        <span aria-hidden="true" className="absolute -left-[2px] top-52 w-[2px] h-12 rounded-l bg-[#38383b]" />
+        <span aria-hidden="true" className="absolute -right-[2px] top-40 w-[2px] h-20 rounded-r bg-[#38383b]" />
+        <span aria-hidden="true" className="absolute -right-[2px] top-[22rem] w-[2px] h-12 rounded-r bg-[#2e2e31]" />
 
-        {/* Metal frame, then the black bezel, then the screen */}
-        <div className="rounded-[3rem] p-[4px] bg-[linear-gradient(125deg,#e9e6e1_0%,#b9b4ac_18%,#8f8a83_38%,#d8d4cd_55%,#9a958d_75%,#c9c5be_100%)] shadow-[1px_1px_0_#a39e96,2px_2px_0_#99948c,3px_2px_0_#8f8a82,5px_3px_0_#827d76,7px_4px_0_#75716a,9px_5px_0_#68645e,11px_6px_0_#5a5752,40px_54px_70px_rgba(0,0,0,0.5)]">
+        {/* Space grey metal frame, then the black bezel, then the screen */}
+        <div className="rounded-[2.9rem] p-[2px] bg-[linear-gradient(125deg,#55555a_0%,#3a3a3d_18%,#2b2b2e_38%,#454549_55%,#2e2e31_75%,#3c3c40_100%)] shadow-xl">
           <div className="rounded-[2.8rem] p-[5px] bg-black ring-1 ring-inset ring-white/10">
             <div className="relative rounded-[2.55rem] overflow-hidden bg-white text-gray-900 aspect-[9/19.5] flex flex-col">
               {/* Status bar with the pill cut-out */}
@@ -121,10 +120,10 @@ function ExamplePhone({ site }: { site: ExampleSite }) {
                 <span aria-hidden="true" className="absolute left-1/2 top-2.5 -translate-x-1/2 w-[76px] h-[22px] rounded-full bg-black" />
                 <span aria-hidden="true" className="flex items-center gap-1.5">
                   <span className="flex items-end gap-[2px]">
-                    <span className="w-[3px] h-[4px] rounded-sm bg-gray-900" />
-                    <span className="w-[3px] h-[6px] rounded-sm bg-gray-900" />
-                    <span className="w-[3px] h-[8px] rounded-sm bg-gray-900" />
-                    <span className="w-[3px] h-[10px] rounded-sm bg-gray-900" />
+                    <span className="w-[2px] h-[4px] rounded-sm bg-gray-900" />
+                    <span className="w-[2px] h-[6px] rounded-sm bg-gray-900" />
+                    <span className="w-[2px] h-[8px] rounded-sm bg-gray-900" />
+                    <span className="w-[2px] h-[10px] rounded-sm bg-gray-900" />
                   </span>
                   <span className="relative w-[22px] h-[11px] rounded-[3px] border border-gray-900/60">
                     <span className="absolute inset-[1px] right-[4px] rounded-[1.5px] bg-gray-900" />
@@ -200,15 +199,15 @@ function ExamplePhone({ site }: { site: ExampleSite }) {
   );
 }
 
-/** The example site on a computer with the phone version in front of it. */
+/** The example site on a computer, with the phone version beside it. */
 export function ExampleDevices({ site = plumbingExample }: { site?: ExampleSite }) {
   return (
     <figure>
-      <div className="relative mx-auto max-w-3xl md:pr-28 md:pb-32">
-        <ExampleDesktop site={site} />
-        <div className="max-md:mt-12 max-md:flex max-md:justify-center md:absolute md:right-0 md:bottom-0 md:origin-bottom-right md:scale-[0.78]">
-          <ExamplePhone site={site} />
+      <div className="flex flex-col md:flex-row items-center gap-12">
+        <div className="flex-1 min-w-0 w-full">
+          <ExampleDesktop site={site} />
         </div>
+        <ExamplePhone site={site} />
       </div>
       <figcaption className="mt-8 text-center text-sm opacity-60">
         An example layout on a computer and on a phone. The business is made

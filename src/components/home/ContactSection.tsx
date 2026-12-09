@@ -76,20 +76,20 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="px-4 py-20 z-10 mb-20 flex justify-center items-center bg-theme-bg-light dark:bg-theme-bg-dark text-theme-text-light dark:text-theme-text-dark"
+      className="scroll-mt-20 py-24 sm:py-32 border-t border-black/[0.07] dark:border-white/10 bg-theme-bg-light dark:bg-theme-bg-dark text-theme-text-light dark:text-theme-text-dark"
     >
-      <div className="grid grid-cols-2 w-full max-lg:grid-cols-1 gap-x-28 lg:w-[1200px]">
-        <div className="col-start-1 max-lg:w-full">
+      <div className="container mx-auto px-4 sm:px-6 max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div>
           {submitted ? (
-            <div className="min-h-[650px] flex items-start justify-start pt-20 max-lg:pt-20">
-              <div className="text-2xl text-green-500">
+            <div className="min-h-[300px]">
+              <div className="text-xl">
                 Thank you for your message!
               </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <h2 className="max-lg:mt-20 text-4xl mb-8 text-theme-text-light dark:text-theme-text-dark">
-                Drop Me a Line
+              <h2 className="text-2xl sm:text-3xl font-medium font-ibmPlexMono mb-10">
+                Get in touch
               </h2>
               <div className="gap-4 items-center">
                 <input
@@ -98,7 +98,7 @@ export function ContactSection() {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Name"
-                  className="w-full px-4 py-2 rounded-lg bg-white text-gray-900 border-b-2 border-gray-400 focus:outline-none focus:border-blue-500 dark:border-gray-600 placeholder-gray-500"
+                  className="w-full px-4 py-3 rounded-md bg-transparent border border-black/15 dark:border-white/20 focus:outline-none focus:border-black/40 dark:focus:border-white/50 placeholder:opacity-60"
                   required
                 />
               </div>
@@ -109,7 +109,7 @@ export function ContactSection() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Email"
-                  className="w-full px-4 py-2 rounded-lg bg-white text-gray-900 border-b-2 border-gray-400 focus:outline-none focus:border-blue-500 dark:border-gray-600 placeholder-gray-500"
+                  className="w-full px-4 py-3 rounded-md bg-transparent border border-black/15 dark:border-white/20 focus:outline-none focus:border-black/40 dark:focus:border-white/50 placeholder:opacity-60"
                   required
                 />
               </div>
@@ -120,7 +120,7 @@ export function ContactSection() {
                   value={formData.subject}
                   onChange={handleChange}
                   placeholder="Subject"
-                  className="w-full px-4 py-2 rounded-lg bg-white text-gray-900 border-b-2 border-gray-400 focus:outline-none focus:border-blue-500 dark:border-gray-600 placeholder-gray-500"
+                  className="w-full px-4 py-3 rounded-md bg-transparent border border-black/15 dark:border-white/20 focus:outline-none focus:border-black/40 dark:focus:border-white/50 placeholder:opacity-60"
                 />
               </div>
               <div className="gap-4 items-center">
@@ -129,7 +129,7 @@ export function ContactSection() {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Message"
-                  className="w-full px-4 py-2 rounded-lg bg-white text-gray-900 border-b-2 border-gray-400 focus:outline-none focus:border-blue-500 dark:border-gray-600 placeholder-gray-500"
+                  className="w-full px-4 py-3 rounded-md bg-transparent border border-black/15 dark:border-white/20 focus:outline-none focus:border-black/40 dark:focus:border-white/50 placeholder:opacity-60"
                   rows={6}
                   required
                 />
@@ -138,7 +138,7 @@ export function ContactSection() {
               <div className="gap-4 items-center">
                 <button
                   type="submit"
-                  className="px-6 py-2 rounded-lg bg-green-600 text-white w-full hover:bg-green-900"
+                  className="w-full px-6 py-3 rounded-md text-sm font-medium bg-green-600 text-white hover:bg-green-700 transition-colors"
                   disabled={isSending}
                 >
                   {isSending ? "Sending..." : "Send"}
@@ -148,11 +148,11 @@ export function ContactSection() {
           )}
         </div>
         <Image
-          alt="contact"
+          alt=""
           src="/images/index/contact.svg"
           width={550}
           height={550}
-          className="max-lg:hidden self-center"
+          className="max-lg:hidden w-full h-auto"
         />
       </div>
     </section>

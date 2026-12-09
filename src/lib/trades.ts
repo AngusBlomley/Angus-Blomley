@@ -7,16 +7,27 @@ import {
   FaCertificate,
   FaChargingStation,
   FaClock,
+  FaCloudRain,
   FaCut,
+  FaDog,
   FaFileAlt,
   FaFire,
+  FaHeart,
   FaHome,
   FaIdBadge,
+  FaImages,
+  FaLeaf,
   FaListUl,
   FaMapMarkerAlt,
+  FaPaw,
   FaPhoneAlt,
+  FaRulerCombined,
+  FaSeedling,
+  FaShieldAlt,
+  FaShoppingBag,
   FaTag,
   FaUsers,
+  FaUtensils,
 } from "react-icons/fa";
 import type { ExampleSite } from "@/components/websites/ExampleDevices";
 
@@ -54,9 +65,9 @@ export const trades: Trade[] = [
     slug: "garages",
     name: "garages",
     label: "Garages",
-    title: "Websites for garages in Bangor and North Down · Angus Blomley",
+    title: "Websites for garages in Bangor, Co. Down · Angus Blomley",
     description:
-      "Websites for independent garages and mechanics in Bangor, Newtownards and North Down: a page for each job you do, MOT preparation explained, and a book-in form that works while you're under a car.",
+      "Websites for independent garages and mechanics in Bangor, Newtownards and Co. Down: a page for each job you do, MOT preparation explained, and a book-in form that works while you're under a car.",
     heading: "Websites for garages and mechanics",
     intro:
       "A driver with a warning light on doesn't search for a garage by name. They search for the job, in their town, on their phone. I build garage websites that answer that search and make it easy to book the car in.",
@@ -155,7 +166,7 @@ export const trades: Trade[] = [
     slug: "plumbers",
     name: "plumbers and heating engineers",
     label: "Plumbers",
-    title: "Websites for plumbers in Bangor and North Down · Angus Blomley",
+    title: "Websites for plumbers in Bangor, Co. Down · Angus Blomley",
     description:
       "Websites for plumbers and heating engineers in Bangor, Holywood and Newtownards: gas and oil boiler work on their own pages, your registration numbers on show, and quotes from a photo.",
     heading: "Websites for plumbers and heating engineers",
@@ -243,7 +254,7 @@ export const trades: Trade[] = [
     example: {
       name: "Example Plumbing",
       headline: "Plumbing and heating in Bangor",
-      blurb: "Gas and oil boilers, bathrooms and repairs across North Down.",
+      blurb: "Gas and oil boilers, bathrooms and repairs across Co. Down.",
       phoneBlurb: "Gas and oil boilers, bathrooms and repairs.",
       services: ["Boiler service and repair", "Bathroom refits", "Leaks and emergencies"],
       action: "Call now",
@@ -256,9 +267,9 @@ export const trades: Trade[] = [
     slug: "electricians",
     name: "electricians",
     label: "Electricians",
-    title: "Websites for electricians in Bangor and North Down · Angus Blomley",
+    title: "Websites for electricians in Bangor, Co. Down · Angus Blomley",
     description:
-      "Websites for electricians in Bangor, Belfast and North Down: a page for each job worth having, from fuse boards to EV chargers and landlord reports, with your registration where customers can check it.",
+      "Websites for electricians in Bangor, Belfast and Co. Down: a page for each job worth having, from fuse boards to EV chargers and landlord reports, with your registration where customers can check it.",
     heading: "Websites for electricians",
     intro:
       "Electrical work has changed. Alongside sockets and rewires there are car chargers, landlord inspections and fuse board upgrades, and each is searched for by name. I build electricians' websites with a page for each job you want more of.",
@@ -343,7 +354,7 @@ export const trades: Trade[] = [
     ],
     example: {
       name: "Example Electrical",
-      headline: "Electrician in Bangor and North Down",
+      headline: "Electrician in Bangor, Co. Down",
       blurb: "Fuse boards, rewires, car chargers and landlord reports.",
       phoneBlurb: "Fuse boards, rewires and car chargers.",
       services: ["Fuse board upgrades", "Car charger installation", "Landlord inspection reports"],
@@ -356,10 +367,10 @@ export const trades: Trade[] = [
   {
     slug: "hairdressers",
     name: "hairdressers and barbers",
-    label: "Hairdressers and barbers",
+    label: "Hairdressers",
     title: "Websites for hairdressers and barbers in Bangor · Angus Blomley",
     description:
-      "Websites for hair salons and barbers in Bangor, Holywood and North Down: a price list Google can read, a book button that uses the booking system you already have, and your best work up front.",
+      "Websites for hair salons and barbers in Bangor, Holywood and Co. Down: a price list Google can read, a book button that uses the booking system you already have, and your best work up front.",
     heading: "Websites for hairdressers and barbers",
     intro:
       "Your regulars find you on Instagram. Someone new to the town doesn't follow you yet, so they search Google, and what they want to know is simple: what you charge, when you're open and how to book. I build salon and barber websites that answer those three things on the first screen.",
@@ -451,6 +462,408 @@ export const trades: Trade[] = [
       photosLabel: "Recent work",
       hours: "Open today, 9am to 8pm",
       areas: "Main Street, Bangor",
+    },
+  },
+  {
+    slug: "cafes",
+    name: "cafés and takeaways",
+    label: "Cafés and takeaways",
+    title: "Websites for cafés and takeaways in Bangor, Co. Down · Angus Blomley",
+    description:
+      "Websites for cafés, coffee shops and takeaways in Bangor, Holywood and Co. Down: the menu as real text, today's opening hours at the top, and ordering that doesn't cost you a commission.",
+    heading: "Websites for cafés and takeaways",
+    intro:
+      "Someone deciding where to eat checks three things on their phone: the menu, whether you're open, and where you are. Too often what they find is a blurry photo of an old menu. I build café and takeaway websites that answer all three on the first screen.",
+    searches: [
+      "cafe Bangor",
+      "breakfast near me",
+      "takeaway open now Holywood",
+      "dog friendly cafe Bangor",
+      "chippy Newtownards menu",
+      "coffee shop Donaghadee",
+    ],
+    searchesNote:
+      "Many of these are answered from the map before anyone reaches a website, so for a café the Google listing matters as much as the site. The site's job is the menu and the reasons to pick you.",
+    needsIntro:
+      "A café site doesn't need to be big. It needs to be right, today, on a phone.",
+    needs: [
+      {
+        icon: FaUtensils,
+        title: "The menu as real text",
+        text: "Typed out with prices, not a photo or a PDF. Google can read it, a phone can show it, and changing a price takes a minute.",
+      },
+      {
+        icon: FaClock,
+        title: "Open now, and until when",
+        text: "Today's hours at the top of the page, including when the kitchen stops and what happens on bank holidays.",
+      },
+      {
+        icon: FaShoppingBag,
+        title: "Ordering that's yours",
+        text: "A number to ring an order in, or a link to order online. If you use a delivery app the site links to it, and we can look at taking orders direct as well.",
+      },
+      {
+        icon: FaLeaf,
+        title: "Who you cater for",
+        text: "Vegan, vegetarian and gluten-free choices marked on the menu. People who need them search for exactly that.",
+      },
+      {
+        icon: FaDog,
+        title: "What kind of place it is",
+        text: "Dog friendly, high chairs, outdoor tables, step-free access, wifi. Each one is a search somebody makes before choosing.",
+      },
+      {
+        icon: FaCamera,
+        title: "The food and the room",
+        text: "A few good photos of what you serve and where people sit, so a visitor knows what to expect.",
+      },
+    ],
+    pagesIntro: "A typical café or takeaway site. Many need only the first three.",
+    pages: [
+      ["Home", "What you serve, today's hours, and where you are."],
+      ["Menu", "The whole menu as text, with prices and dietary marks."],
+      ["Find us", "Map, parking, opening hours and the phone number."],
+      ["Ordering and catering", "How to order ahead, and what you can do for groups or events."],
+      ["About", "Who runs the place and what you're known for."],
+    ],
+    listingIntro:
+      "For food, most people decide from the map. Your Google listing is often the only thing they look at, so I set it up alongside the site.",
+    listing: [
+      ["The menu on the listing too", "Google lets a food business add its menu to the listing, so it shows before anyone clicks through."],
+      ["Tick what applies", "Dog friendly, outdoor seating, wheelchair access, takeaway, delivery. These are the filters people use when they search."],
+      ["Your own photos first", "Customers add photos to your listing whether you like it or not. Adding good ones of your own means the first impression is yours."],
+      ["Holiday hours", "Set ahead for Christmas, Easter and bank holidays, so nobody arrives at a closed door."],
+    ],
+    questions: [
+      [
+        "We're busy and we post on Facebook every day. Why would we need a website?",
+        "Facebook reaches the people who already follow you, and yesterday's post is buried by today's. Visitors to the town and people new to the area search Google instead, and they want a menu and opening hours that stay put.",
+      ],
+      [
+        "We're on a delivery app. Isn't that our website?",
+        "The app shows you beside every competitor and takes a cut of each order. Your own site only shows you, and a regular who orders through it costs you nothing extra. Most places keep both.",
+      ],
+      [
+        "Our menu changes all the time.",
+        "Then the site is built for that. For specials that change often I can set it up so you update them yourself from your phone, and bigger changes are covered by the optional care plan.",
+      ],
+      [
+        "Do we need online table booking?",
+        "Most cafés don't, and a phone number does the job. If you take bookings for evenings or groups, the site can have a simple request form or link to a booking system.",
+      ],
+    ],
+    example: {
+      name: "Example Café",
+      headline: "Coffee and breakfast in Bangor",
+      blurb: "Breakfast, lunch and home baking. Dog friendly, near the seafront.",
+      phoneBlurb: "Breakfast, lunch and home baking.",
+      services: ["Breakfast until 12", "Lunch and traybakes", "Outside catering"],
+      action: "Call to order",
+      photosLabel: "From the kitchen",
+      hours: "Open today, 8am to 4pm",
+      areas: "Seafront, Bangor",
+    },
+  },
+  {
+    slug: "dog-groomers",
+    name: "dog groomers",
+    label: "Dog groomers",
+    title: "Websites for dog groomers in Bangor, Co. Down · Angus Blomley",
+    description:
+      "Websites for dog groomers in Bangor, Holywood and Co. Down: guide prices by size and coat, before and after photos by breed, and a booking request that asks the right questions.",
+    heading: "Websites for dog groomers",
+    intro:
+      "An owner choosing a groomer is handing over a member of the family. Before they ring, they want to see dogs like theirs looking good, know roughly what it costs, and know how to get a slot. I build groomers' websites around those three things.",
+    searches: [
+      "dog groomer Bangor",
+      "cockapoo grooming near me",
+      "puppy first groom Holywood",
+      "mobile dog groomer Newtownards",
+      "dog nail clipping Bangor",
+      "groomer for nervous dogs",
+    ],
+    searchesNote:
+      "Breed and temperament come up again and again. The owner of a nervous rescue, or of a doodle with a matted coat, is looking for a groomer who says they handle exactly that.",
+    needsIntro:
+      "Most groomers answer the same five questions by message every day. The site answers them once.",
+    needs: [
+      {
+        icon: FaPaw,
+        title: "Guide prices by size and coat",
+        text: "A \"from\" price for small, medium and large dogs, and what a full groom includes. It saves the same conversation ten times a week.",
+      },
+      {
+        icon: FaCamera,
+        title: "Before and after, by breed",
+        text: "Owners look for their own kind of dog. Photos are grouped so a spaniel owner sees spaniels.",
+      },
+      {
+        icon: FaCalendarCheck,
+        title: "How to get a slot",
+        text: "How far ahead you're booked, whether you're taking new dogs, and how to join the list. Being full is fine, as long as the site says so.",
+      },
+      {
+        icon: FaHeart,
+        title: "Nervous, elderly and first-time dogs",
+        text: "How you handle them, and what a puppy's first visit involves. This is what worried owners read most closely.",
+      },
+      {
+        icon: FaIdBadge,
+        title: "Qualifications and insurance",
+        text: "Whatever you hold, such as a grooming qualification, canine first aid and insurance, stated plainly.",
+      },
+      {
+        icon: FaHome,
+        title: "Salon, home or mobile",
+        text: "Where the grooming happens, where to park, and when to drop off and collect.",
+      },
+    ],
+    pagesIntro: "A typical groomer's site, which you can cut down or add to.",
+    pages: [
+      ["Home", "Who you are, where you are, and how to book."],
+      ["Services and prices", "Full grooms, baths, puppy visits and nails, with guide prices by size."],
+      ["Gallery", "Before and after photos, grouped by breed."],
+      ["Your dog's first visit", "What to bring, how long it takes, and what happens if a dog is anxious."],
+      ["Book", "The request form, or a link to the booking app you use."],
+    ],
+    listingIntro:
+      "A groomer has something most businesses would envy: a new photo worth sharing after every job. The Google listing is where they do the most good.",
+    listing: [
+      ["A steady flow of photos", "A fresh before and after added each week keeps the listing looking busy and shows the range of breeds you groom."],
+      ["Ask at collection", "The owner is delighted and the dog looks its best. That is the moment to ask for a review, with a short link I set up for you."],
+      ["A booking link on the listing", "So someone searching nearby can ask for a slot without hunting for your number."],
+      ["The right kind of listing", "Set up as a salon customers visit, or as a mobile service that covers named towns, whichever you are."],
+    ],
+    questions: [
+      [
+        "I'm fully booked. Why would I want a website?",
+        "To stop answering the same questions by message, to hold a waiting list, and to attract the regular six-weekly clients you want more of. It also means that if you raise prices or take someone on, the demand is already there.",
+      ],
+      [
+        "Everything I do is on Facebook and Instagram.",
+        "Keep them. The site gathers your best photos, your prices and your booking details in one place that shows up on Google, and it links to both.",
+      ],
+      [
+        "Can people book online?",
+        "Yes. The request form asks the breed, the size, the state of the coat and for a photo, so you know what's coming before you say yes. If you already use a booking app, the button goes there.",
+      ],
+      [
+        "Should I show prices when every dog is different?",
+        "A \"from\" price by size, with a line saying the final price depends on the coat, works well. It sets expectations and filters out enquiries that were never going to book.",
+      ],
+    ],
+    example: {
+      name: "Example Grooming",
+      headline: "Dog grooming in Bangor",
+      blurb: "Full grooms, puppy introductions and nail trims. All breeds welcome.",
+      phoneBlurb: "Full grooms, puppy visits and nail trims.",
+      services: ["Full groom", "Puppy introduction", "Nails and tidy-ups"],
+      action: "Call to book",
+      photosLabel: "Before and after",
+      hours: "Tuesday to Saturday, 9am to 5pm",
+      areas: "Bangor and Donaghadee",
+    },
+  },
+  {
+    slug: "landscapers",
+    name: "landscapers and gardeners",
+    label: "Landscapers",
+    title: "Websites for landscapers and gardeners in Bangor, Co. Down · Angus Blomley",
+    description:
+      "Websites for landscapers and gardeners in Bangor, Holywood and Co. Down: finished projects shown properly, one-off jobs kept apart from regular maintenance, and quote requests that come with photos.",
+    heading: "Websites for landscapers and gardeners",
+    intro:
+      "Garden work is sold on photographs. Someone planning a patio or a new fence looks for who has done one nearby, then asks two or three people for a price. I build landscapers' websites that show the work and make asking for a quote easy.",
+    searches: [
+      "landscape gardener Bangor",
+      "patio installation Holywood",
+      "fencing contractor Newtownards",
+      "artificial grass County Down",
+      "garden maintenance near me",
+      "hedge cutting Bangor",
+    ],
+    searchesNote:
+      "There are two different customers here. One wants a single project, the other wants the grass cut every fortnight. Decide which you want more of, and the site leads with it.",
+    needsIntro:
+      "A landscaper's best salesman is last month's job. The site's work is to show it properly.",
+    needs: [
+      {
+        icon: FaImages,
+        title: "Projects, not loose photos",
+        text: "Each job told briefly: what the garden was like, what you built, and how long it took, with before and after pictures.",
+      },
+      {
+        icon: FaSeedling,
+        title: "Projects and maintenance, kept apart",
+        text: "Someone after a new patio and someone after a regular gardener each land on a page written for them.",
+      },
+      {
+        icon: FaListUl,
+        title: "A page for each big job",
+        text: "Patios and paving, fencing, decking, and turf or artificial grass. Each one is searched for by name.",
+      },
+      {
+        icon: FaRulerCombined,
+        title: "Quotes that start with photos",
+        text: "The form asks for pictures and a rough size, so you can tell which enquiries are worth a visit.",
+      },
+      {
+        icon: FaShieldAlt,
+        title: "Insurance and waste",
+        text: "Your public liability cover and, if you take green waste away, your waste carrier registration. Careful customers ask.",
+      },
+      {
+        icon: FaCalendarCheck,
+        title: "What you're booking now",
+        text: "A line at the top saying how far ahead you're booked and what you're taking on this season.",
+      },
+    ],
+    pagesIntro: "A typical landscaper's site, which you can cut down or add to.",
+    pages: [
+      ["Home", "The kind of work you do, your best project, and the quote button."],
+      ["Landscaping", "Patios, paving, fencing, decking and lawns, each with its own section or page."],
+      ["Garden maintenance", "Regular visits, hedge cutting and tidy-ups, and the areas your round covers."],
+      ["Projects", "Finished jobs with before and after photos and the town they were in."],
+      ["About", "Who you are, how long you've been at it, and your insurance."],
+      ["Get a quote", "The form with photo upload, and the phone number."],
+    ],
+    listingIntro:
+      "You work in other people's gardens, so your Google listing is set up to cover towns, not to show a yard or a home address.",
+    listing: [
+      ["Landscaper or gardener", "They are separate categories. I lead with the one that matches the work you want, and add the other."],
+      ["A photo from every finished job", "Added with the town it was in. It shows people nearby that you work in their area."],
+      ["Reviews with pictures", "A customer's own photo of their new patio in a review is worth more than anything you could write."],
+      ["The towns you cover", "Named one by one, with your home address kept off the map."],
+    ],
+    questions: [
+      [
+        "My work is seasonal. Is a website worth it for half the year?",
+        "People plan garden projects in winter and want them done in spring. A site that is found in February fills the diary before the season starts, and in the quiet months it can push the work you do then, such as fencing and clearing.",
+      ],
+      [
+        "I get a lot of people wanting a free design and then vanishing.",
+        "The quote form can ask for photos, a rough size and a budget range before you go out. People who fill that in are serious, and you can decline the rest politely.",
+      ],
+      [
+        "I don't have good photos of my work.",
+        "Start with the next three jobs: a photo before, during and after, taken from the same spot on your phone. The site can launch with what you have and grow from there.",
+      ],
+      [
+        "I only want regular maintenance near home, not big projects.",
+        "Then the site says exactly that. It names the areas your round covers and what a visit includes, and it stays small.",
+      ],
+    ],
+    example: {
+      name: "Example Landscapes",
+      headline: "Landscaping and garden care in Bangor",
+      blurb: "Patios, fencing, turf and regular maintenance across Co. Down.",
+      phoneBlurb: "Patios, fencing and garden care.",
+      services: ["Patios and paving", "Fencing and decking", "Garden maintenance"],
+      action: "Call for a quote",
+      photosLabel: "Recent projects",
+      hours: "Phones answered 8am to 6pm",
+      areas: "Bangor, Holywood and Comber",
+    },
+  },
+  {
+    slug: "roofers",
+    name: "roofers",
+    label: "Roofers",
+    title: "Websites for roofers in Bangor, Co. Down · Angus Blomley",
+    description:
+      "Websites for roofers in Bangor, Holywood and Co. Down: a clear number for leaks and storm damage, a page for each kind of roof work, and the proof that you are local and accountable.",
+    heading: "Websites for roofers",
+    intro:
+      "Nobody thinks about their roof until water comes through the ceiling. Then they search on a phone and ring the first roofer who looks trustworthy, who is often up a ladder and can't answer. I build roofers' websites that win that call, and catch the enquiry when you can't pick up.",
+    searches: [
+      "roofer Bangor",
+      "roof repair near me",
+      "emergency roof leak Holywood",
+      "flat roof replacement Newtownards",
+      "chimney repointing Bangor",
+      "gutter repair County Down",
+    ],
+    searchesNote:
+      "Roofing has a trust problem. Customers can't see the work, and most have heard a story about a cold caller. Everything on the site is there to show you are local, established and answerable for the job.",
+    needsIntro:
+      "A roofer's site has one job before any other: to look nothing like a knock at the door.",
+    needs: [
+      {
+        icon: FaIdBadge,
+        title: "A real name and a real base",
+        text: "Who you are, where you work from, and how many years you've been trading.",
+      },
+      {
+        icon: FaCloudRain,
+        title: "Leaks and storm damage",
+        text: "The number to ring, the hours you answer it, and what to do until you arrive. After a storm these searches jump.",
+      },
+      {
+        icon: FaListUl,
+        title: "A page for each kind of work",
+        text: "Slates and tiles, flat roofs, chimneys and leadwork, gutters and fascias. Each is its own search.",
+      },
+      {
+        icon: FaCamera,
+        title: "Photos from up there",
+        text: "Before and after pictures taken on the roof. The customer can't climb up to look, so photos are their proof.",
+      },
+      {
+        icon: FaShieldAlt,
+        title: "Guarantee and insurance",
+        text: "What your guarantee covers and for how long, and your public liability insurance, in plain words.",
+      },
+      {
+        icon: FaPhoneAlt,
+        title: "An enquiry form for when you're on a roof",
+        text: "The address, the problem and a photo from the ground. It tells them when you'll ring back.",
+      },
+    ],
+    pagesIntro: "A typical roofer's site, which you can cut down or add to.",
+    pages: [
+      ["Home", "Who you are, the areas you cover, and the number for urgent work."],
+      ["Roof repairs", "Leaks, slipped slates, storm damage, and what an inspection involves."],
+      ["New roofs and flat roofs", "Re-roofing and flat roof replacement, and the materials you use."],
+      ["Chimneys, gutters and fascias", "The smaller jobs people search for by name."],
+      ["Recent work", "Before and after photos, with the town for each."],
+      ["Contact", "The form with photo upload, the phone number and your details."],
+    ],
+    listingIntro:
+      "For a roofer, reviews on the Google listing carry more weight than anything else, because trust is what the customer is short of.",
+    listing: [
+      ["Reviews after every job", "A short link sent by text when the job is finished. A steady run of recent reviews is the strongest thing you can have."],
+      ["Reply to each one", "A polite reply, including to the occasional unhappy one, shows the next customer how you deal with people."],
+      ["Photos of real jobs", "Your own roofs, not stock pictures. Customers can tell, and so can Google."],
+      ["Cover area, not a yard", "The towns you work in, with your home address kept off the map if you work from the house."],
+    ],
+    questions: [
+      [
+        "My work comes from builders and word of mouth.",
+        "Recommended customers still look you up before they ring, and so do landlords and insurers. A small site that confirms who you are and shows recent work is what they are checking for.",
+      ],
+      [
+        "I can't answer the phone when I'm on a roof.",
+        "That is what the form is for. It takes the address, the problem and a photo, and tells the customer when to expect your call, so the enquiry is still there at the end of the day.",
+      ],
+      [
+        "People want a price over the phone and I can't give one.",
+        "The site explains that you inspect first, show photos of what you find, and then give a written price. Setting that out in advance makes the first call shorter and easier.",
+      ],
+      [
+        "How do I show I'm not a cowboy?",
+        "With the things a cowboy can't show: a name, a base, years of trading, a guarantee in writing, reviews from local people and photos of finished roofs. The site puts all of those up front.",
+      ],
+    ],
+    example: {
+      name: "Example Roofing",
+      headline: "Roof repairs in Bangor and Co. Down",
+      blurb: "Slates, flat roofs, chimneys and gutters. Free inspection with photos.",
+      phoneBlurb: "Slates, flat roofs and gutters.",
+      services: ["Leaks and storm damage", "Flat roof replacement", "Chimneys and gutters"],
+      action: "Call now",
+      photosLabel: "Recent work",
+      hours: "Phones answered 7am to 7pm",
+      areas: "Bangor, Holywood and Newtownards",
     },
   },
 ];

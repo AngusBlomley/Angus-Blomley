@@ -8,10 +8,10 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'theme-bg-light': '#ffffff',
-        'theme-bg-dark': '#212121',
-        'theme-text-light': '#121212',
-        'theme-text-dark': '#ffffff',
+        'theme-bg-light': '#f8f8f8',
+        'theme-bg-dark': '#232323',
+        'theme-text-light': '#3a3a3a',
+        'theme-text-dark': '#e4e4e4',
         vocabo: {
           primary: "#3b82f6", // blue-500
           secondary: "#9333ea", // purple-600

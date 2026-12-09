@@ -34,7 +34,7 @@ export function FlowPanel({
       style={{ aspectRatio: `688 / ${height}` }}
       className={`w-full ${
         boxed
-          ? "rounded-lg shadow-xl bg-gray-100 dark:bg-white/5 border border-black/5 dark:border-white/10 overflow-hidden"
+          ? "rounded-lg shadow-xl bg-black/[0.03] dark:bg-white/5 border border-black/5 dark:border-white/10 overflow-hidden"
           : ""
       }`}
     >

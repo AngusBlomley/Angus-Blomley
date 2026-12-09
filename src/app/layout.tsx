@@ -24,14 +24,14 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.angusblomley.com"),
-  title: "Angus Blomley · Software developer in Bangor, Northern Ireland",
+  title: "Angus Blomley · Software developer in Bangor, Co. Down",
   description:
-    "Software developer in Bangor, Northern Ireland. Websites and SEO for local businesses, and AI systems and full-stack products on contract.",
+    "Software developer in Bangor, Co. Down, Northern Ireland. Websites and SEO for local businesses, and AI systems and full-stack products on contract.",
   keywords:
     "software developer Bangor, web design Bangor, SEO Northern Ireland, AI systems engineer, contract developer, TypeScript, React, Next.js, Claude Code, MCP",
   authors: [{ name: "Angus Blomley" }],
   openGraph: {
-    title: "Angus Blomley · Software developer in Bangor, Northern Ireland",
+    title: "Angus Blomley · Software developer in Bangor, Co. Down",
     description:
       "Websites and SEO for local businesses, and AI systems and full-stack products on contract.",
     url: "https://www.angusblomley.com",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Angus Blomley · Software developer in Bangor, Northern Ireland",
+    title: "Angus Blomley · Software developer in Bangor, Co. Down",
     description:
       "Websites and SEO for local businesses, and AI systems and full-stack products on contract.",
   },
@@ -70,7 +70,7 @@ const businessData = {
   "@id": `${SITE_URL}/#business`,
   name: BUSINESS_NAME,
   description:
-    "Websites and search engine optimisation for local businesses in Bangor, North Down and Belfast, and contract software development.",
+    "Websites and search engine optimisation for local businesses in Bangor, Co. Down and Belfast, and contract software development.",
   url: SITE_URL,
   telephone: PHONE_INTERNATIONAL,
   image: `${SITE_URL}/images/logo/ab-logo-light.png`,
@@ -102,10 +102,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${ibmPlexMono.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
-        {/* Prevent dark mode flash on page load */}
+        {/* Light by default; apply a saved dark choice before the page paints */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){const saved=localStorage.getItem('darkMode');const isDark=saved!==null?JSON.parse(saved):true;if(isDark)document.documentElement.classList.add('dark');})();`,
+            __html: `(function(){if(localStorage.getItem("themeChoice")==="dark")document.documentElement.classList.add("dark");})();`,
           }}
         />
 

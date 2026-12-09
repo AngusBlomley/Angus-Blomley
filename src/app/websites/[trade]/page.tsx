@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const proof: [string, string, string][] = [
   [
     "StringBox",
-    "A County Down business",
+    "A Co. Down business",
     "A racquet restringing service. I built the site: what they do, prices, online booking and order tracking.",
   ],
   [
@@ -117,21 +117,15 @@ export default async function TradePage({ params }: Props) {
               <span>{trade.label}</span>
             </nav>
             <p className={`${eyebrow} mb-3`}>
-              Web design and SEO · Bangor and North Down
+              Web design and SEO · Bangor, Co. Down
             </p>
-            <h1 className="font-ibmPlexMono italic text-4xl sm:text-5xl font-semibold leading-tight mb-5 max-w-3xl">
+            <h1 className="font-ibmPlexMono italic text-4xl sm:text-5xl font-medium leading-tight mb-5 max-w-3xl">
               {trade.heading}
             </h1>
             <p className="mb-7 max-w-2xl text-lg opacity-80">{trade.intro}</p>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <a href="#contact" className={primaryButton}>
+            <a href="#contact" className={primaryButton}>
                 Get a free look at your business online
               </a>
-              <a href={PHONE_LINK} className={secondaryButton}>
-                <FaPhoneAlt aria-hidden="true" className="mr-2 text-xs" />
-                {PHONE}
-              </a>
-            </div>
           </div>
         </section>
 
@@ -144,7 +138,7 @@ export default async function TradePage({ params }: Props) {
             {trade.searches.map((search) => (
               <li
                 key={search}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-white/5"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/[0.03] dark:bg-white/5"
               >
                 <FaSearch aria-hidden="true" className="text-xs opacity-60" />
                 {search}
@@ -166,7 +160,7 @@ export default async function TradePage({ params }: Props) {
         </Section>
 
         <Section name="The pages" title="What I'd build" intro={trade.pagesIntro}>
-          <ol className="max-w-3xl divide-y divide-gray-200 dark:divide-white/10 border-y border-gray-200 dark:border-white/10">
+          <ol className="max-w-3xl divide-y divide-black/[0.07] dark:divide-white/10 border-y border-black/[0.07] dark:border-white/10">
             {trade.pages.map(([title, text], i) => (
               <li key={title} className="flex gap-5 py-4">
                 <span aria-hidden="true" className="font-ibmPlexMono opacity-50 w-6 flex-shrink-0">
@@ -184,7 +178,7 @@ export default async function TradePage({ params }: Props) {
         <Section name="Google Maps" title="Your Google listing" intro={trade.listingIntro}>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {trade.listing.map(([title, text]) => (
-              <li key={title} className="bg-gray-100 dark:bg-white/5 rounded-xl p-5 sm:p-6">
+              <li key={title} className="bg-black/[0.03] dark:bg-white/5 rounded-xl p-5 sm:p-6">
                 <h3 className="font-semibold">{title}</h3>
                 <p className="mt-1 text-sm sm:text-base opacity-70">{text}</p>
               </li>
@@ -199,7 +193,7 @@ export default async function TradePage({ params }: Props) {
         >
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {proof.map(([figure, label, text]) => (
-              <li key={figure} className="border border-gray-200 dark:border-white/10 rounded-xl p-5 sm:p-6">
+              <li key={figure} className="border border-black/[0.07] dark:border-white/10 rounded-xl p-5 sm:p-6">
                 <p className="font-ibmPlexMono font-semibold text-3xl">{figure}</p>
                 <p className="mt-1 font-semibold">{label}</p>
                 <p className="mt-3 text-sm sm:text-base opacity-70">{text}</p>
@@ -213,7 +207,7 @@ export default async function TradePage({ params }: Props) {
         </Section>
 
         <Section name="Before you ask" title={`Questions ${trade.name} ask`}>
-          <div className="max-w-3xl divide-y divide-gray-200 dark:divide-white/10 border-y border-gray-200 dark:border-white/10">
+          <div className="max-w-3xl divide-y divide-black/[0.07] dark:divide-white/10 border-y border-black/[0.07] dark:border-white/10">
             {trade.questions.map(([question, answer]) => (
               <details key={question} className="group">
                 <summary className="flex items-center justify-between gap-4 cursor-pointer list-none py-5 font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 [&::-webkit-details-marker]:hidden">

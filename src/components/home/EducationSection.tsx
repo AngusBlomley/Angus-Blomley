@@ -47,7 +47,7 @@ export function EducationSection() {
             <Reveal
               key={item.school}
               delay={i * 80}
-              className="h-full rounded-xl bg-gray-100 dark:bg-white/5 p-6 sm:p-8"
+              className="h-full rounded-xl bg-black/[0.03] dark:bg-white/5 p-6 sm:p-8"
             >
               <div className="flex items-center justify-between gap-4 mb-6">
                 {/* The logos are dark artwork, so they sit on a white plate in both themes. */}

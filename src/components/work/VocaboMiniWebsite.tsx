@@ -3,14 +3,14 @@ import { HiSparkles } from "react-icons/hi2";
 import { LuBookOpen, LuGift, LuGlobe, LuUserCheck } from "react-icons/lu";
 
 /**
- * A half-scale copy of the Vocabo website's hero, built in code so its icon
+ * A scaled-down copy of the Vocabo website's hero, built in code so its icon
  * floats and its sparkles turn as they do on the real site.
  */
 export function VocaboMiniWebsite({ rating }: { rating: number }) {
   return (
     <div
-      className="bg-gradient-to-r from-blue-50 to-purple-50 overflow-hidden scale-[0.5] origin-top-left flex items-center"
-      style={{ width: "200%", height: "200%" }}
+      className="bg-gradient-to-r from-blue-50 to-purple-50 overflow-hidden scale-[0.44] origin-top-left flex items-center"
+      style={{ width: "227.3%", height: "227.3%" }}
     >
       <div className="w-full max-w-5xl mx-auto px-6">
         <div className="flex items-center justify-between gap-12">

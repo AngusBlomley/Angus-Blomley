@@ -6,14 +6,14 @@ import { FaMailBulk, FaChevronDown } from "react-icons/fa";
 import { Reveal } from "@/components/common/Reveal";
 
 export const metadata: Metadata = {
-  title: { absolute: "About Angus Blomley · Software developer in Bangor, Northern Ireland" },
+  title: { absolute: "About Angus Blomley · Software developer in Bangor, Co. Down" },
   description:
-    "Angus Blomley is a software developer in Bangor, Northern Ireland, with 2.5 years of React, Next.js and React Native work. Skills, experience and how to get in touch.",
+    "Angus Blomley is a software developer in Bangor, Co. Down, with 2.5 years of React, Next.js and React Native work. Skills, experience and how to get in touch.",
   alternates: { canonical: "https://www.angusblomley.com/aboutMe" },
   openGraph: {
-    title: "About Angus Blomley · Software developer in Bangor, Northern Ireland",
+    title: "About Angus Blomley · Software developer in Bangor, Co. Down",
     description:
-      "Angus Blomley is a software developer in Bangor, Northern Ireland, with 2.5 years of React, Next.js and React Native work. Skills, experience and how to get in touch.",
+      "Angus Blomley is a software developer in Bangor, Co. Down, with 2.5 years of React, Next.js and React Native work. Skills, experience and how to get in touch.",
     url: "https://www.angusblomley.com/aboutMe",
   },
 };
@@ -85,7 +85,7 @@ function SkillSection({ category }: { category: SkillCategory }) {
             <Reveal
               key={skill.name}
               delay={(i % 3) * 80}
-              className="bg-gray-100 dark:bg-white/5 p-4 sm:p-6 rounded-xl"
+              className="bg-black/[0.03] dark:bg-white/5 p-4 sm:p-6 rounded-xl"
             >
               <div className="flex items-start gap-4">
                 {skill.icon && (
