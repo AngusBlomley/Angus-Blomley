@@ -58,21 +58,29 @@ export default async function HomePage() {
           <article className="flex flex-col-reverse md:flex-row md:items-center gap-10 md:gap-16">
             <div className="flex-1 min-w-0">
               <p className="font-ibmPlexMono text-sm tracking-wide uppercase opacity-60 mb-3">
-                AI Systems Engineer
+                Software developer · Bangor, Northern Ireland
               </p>
               <h1 className="font-ibmPlexMono italic text-4xl sm:text-5xl lg:text-6xl font-semibold mb-5">
                 Angus Blomley
               </h1>
               <p className="mb-7 max-w-md text-lg opacity-80">
-                I build AI systems that pair agents with specialised models,
-                and the full-stack products around them.
+                I build websites that get local businesses found on Google,
+                and AI systems and full-stack products for teams on contract.
               </p>
-              <Link
-                href="/#contact"
-                className="inline-flex items-center mb-9 px-5 py-2.5 rounded-md text-sm font-medium bg-theme-text-light text-theme-bg-light dark:bg-theme-text-dark dark:text-theme-bg-dark hover:opacity-85 transition-opacity"
-              >
-                Available for contract work
-              </Link>
+              <div className="flex flex-col sm:flex-row gap-3 mb-9">
+                <Link
+                  href="/websites"
+                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-md text-sm font-medium bg-theme-text-light text-theme-bg-light dark:bg-theme-text-dark dark:text-theme-bg-dark hover:opacity-85 transition-opacity"
+                >
+                  Websites for local businesses
+                </Link>
+                <Link
+                  href="/#how-i-work"
+                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-md text-sm font-medium border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+                >
+                  Contract work
+                </Link>
+              </div>
 
               <div id="links" className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 items-baseline text-sm">
                 <h2 className="font-ibmPlexMono opacity-60">Work</h2>
@@ -122,7 +130,7 @@ export default async function HomePage() {
         </main>
       </section>
 
-      <section id="how-i-work" className="py-16 max-md:py-10">
+      <section id="how-i-work" className="scroll-mt-20 py-16 max-md:py-10">
         <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
           <h2 className="text-2xl font-semibold mb-8 font-ibmPlexMono">
             How I work

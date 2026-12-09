@@ -3,7 +3,8 @@
 import React, { JSX, useEffect, useState } from "react";
 import Link from "next/link";
 import { useTheme } from "@/contexts/theme";
-import { FaGithub, FaLinkedin, FaSun, FaMoon, FaExternalLinkAlt } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaSun, FaMoon, FaExternalLinkAlt, FaPhoneAlt } from "react-icons/fa";
+import { PHONE, PHONE_LINK } from "@/lib/business";
 import {
   sectionsDataConstants,
   iconMap,
@@ -119,6 +120,14 @@ function Header(): JSX.Element {
                 </div>
               );
             })}
+            <a
+              href={PHONE_LINK}
+              className="inline-flex items-center gap-2 bg-inherit opacity-75 p-1 px-3 no-underline hover:opacity-100 hover:bg-white/10 dark:hover:bg-white/20 rounded-md whitespace-nowrap"
+              aria-label={`Call ${PHONE}`}
+            >
+              <FaPhoneAlt aria-hidden="true" className="text-[0.8em]" />
+              <span className="hidden xl:inline">{PHONE}</span>
+            </a>
             <div className="flex items-center">
               <a
                 href="https://github.com/AngusBlomley"
@@ -152,7 +161,15 @@ function Header(): JSX.Element {
             </div>
           </nav>
 
-          <div className="lg:hidden">
+          <div className="lg:hidden flex items-center gap-4">
+            <a
+              href={PHONE_LINK}
+              className="inline-flex items-center gap-2 text-sm opacity-75 hover:opacity-100 no-underline whitespace-nowrap"
+              aria-label={`Call ${PHONE}`}
+            >
+              <FaPhoneAlt aria-hidden="true" className="text-[0.8em]" />
+              {PHONE}
+            </a>
             <div
               id="togglebutton"
               onClick={toggleMenu}

@@ -6,6 +6,7 @@ import {
   FaCode,
   FaEnvelope,
   FaFileDownload,
+  FaGlobe,
 } from "react-icons/fa";
 import React from "react";
 
@@ -45,6 +46,12 @@ export const sectionsDataConstants: SectionConstant[] = [
     name: "Home",
     iconIdentifier: "FaHome",
     link: "/",
+  },
+  {
+    id: "websites",
+    name: "Websites",
+    iconIdentifier: "FaGlobe",
+    link: "/websites",
   },
   {
     id: "about",
@@ -90,6 +97,7 @@ export const iconMap: { [key: string]: React.ReactNode } = {
   FaCode: <FaCode />,
   FaEnvelope: <FaEnvelope />,
   FaFileDownload: <FaFileDownload />,
+  FaGlobe: <FaGlobe />,
 };
 
 // Derive workLinksData from sectionsDataConstants to maintain single source of truth
