@@ -6,8 +6,14 @@ import {
   TechIcons,
 } from "@/components/work/ProjectPage";
 import { VocaboFlow } from "@/components/work/VocaboFlow";
+import { getChromeStoreStats } from "@/lib/chromeStoreStats";
 
-export default function Vocabo() {
+// Rebuilt at most once a day, so the Chrome Web Store figures stay current.
+export const revalidate = 86400;
+
+export default async function Vocabo() {
+  const stats = await getChromeStoreStats();
+
   return (
     <ProjectPage
       title="Vocabo - Chrome Extension"
@@ -30,6 +36,30 @@ export default function Vocabo() {
                 on the user&apos;s custom word bank.
               </p>
             </ProjectSection>
+
+      <ProjectSection title="Results">
+        <ul className="list-disc ml-5 space-y-1">
+          <li>
+            {stats.users.toLocaleString("en-GB")} weekly users and a{" "}
+            {stats.rating.toFixed(1)}★ rating on the Chrome Web Store (live
+            figures).
+          </li>
+          <li>
+            Tracked active users grew almost tenfold between January and
+            November 2026.
+          </li>
+          <li>
+            Organic search for vocabo.io grew from about 40 to 880 clicks a
+            month, and from under 1,000 to 105,000 impressions a month,
+            between December 2025 and December 2026.
+          </li>
+          <li>Users saved more than 26,000 words in the last year.</li>
+        </ul>
+        <p className="mt-2 text-sm opacity-70">
+          Search figures from Google Search Console and usage figures from
+          PostHog, December 2026.
+        </p>
+      </ProjectSection>
 
       <ProjectSection title="Simplified Data Flow">
         <div className="max-w-3xl mx-auto my-10">

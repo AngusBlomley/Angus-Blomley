@@ -190,7 +190,8 @@ export default async function HomePage() {
               local events aggregator, in a two-person team. The pipeline
               pairs AI agents with specialised models chosen for each job,
               with monitoring that keeps it running and CI with end-to-end
-              tests.
+              tests. The site it feeds went from launch in May 2026 to over
+              4,000 Google search clicks a month by December.
             </ExperienceCard>
 
             <ExperienceCard

@@ -41,7 +41,7 @@ export const FALLBACK_REVIEWS: CWSReview[] = [
 ];
 
 export const FALLBACK_STATS: ChromeStoreStats = {
-  users: 850,
+  users: 900,
   rating: 4.7,
   ratingCount: 29,
   reviews: FALLBACK_REVIEWS,

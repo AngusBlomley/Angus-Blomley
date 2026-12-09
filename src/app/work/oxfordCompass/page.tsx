@@ -29,6 +29,19 @@ export default function OxfordCompass() {
         </p>
       </ProjectSection>
 
+      <ProjectSection title="Results">
+        <ul className="list-disc ml-5 space-y-1">
+          <li>
+            From launch in May 2026 to 4,100 Google search clicks and 166,000
+            impressions a month by December 2026.
+          </li>
+          <li>Over 14,000 search clicks in the first seven months.</li>
+        </ul>
+        <p className="mt-2 text-sm opacity-70">
+          Figures from Google Search Console, December 2026.
+        </p>
+      </ProjectSection>
+
       <ProjectSection title="Simplified Data Flow">
         <div className="max-w-3xl mx-auto my-10">
           <OxfordCompassFlow />
