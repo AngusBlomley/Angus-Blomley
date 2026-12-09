@@ -7,9 +7,6 @@ module.exports = {
       policies: [
         { userAgent: "*", allow: "/" },
       ],
-      additionalSitemaps: [
-        'https://www.angusblomley.com/sitemap-0.xml',
-      ],
     },
   };
   

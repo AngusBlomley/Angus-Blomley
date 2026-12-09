@@ -1,4 +1,5 @@
 /* eslint-disable react/no-unescaped-entities */
+import type { Metadata } from "next";
 import {
   ProjectPage,
   ProjectSection,
@@ -6,6 +7,19 @@ import {
   TechIcons,
 } from "@/components/work/ProjectPage";
 import { MeetlyFlow } from "@/components/work/MeetlyFlow";
+
+export const metadata: Metadata = {
+  title: { absolute: "Meetly case study: find the central train station between two addresses" },
+  description:
+    "Meetly is a web app that finds the central train station between two addresses, to make meeting by public transport easier. How it was built.",
+  alternates: { canonical: "https://www.angusblomley.com/work/meetly" },
+  openGraph: {
+    title: "Meetly case study: find the central train station between two addresses",
+    description:
+      "Meetly is a web app that finds the central train station between two addresses, to make meeting by public transport easier. How it was built.",
+    url: "https://www.angusblomley.com/work/meetly",
+  },
+};
 
 export default function Meetly() {
   return (

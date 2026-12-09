@@ -1,9 +1,23 @@
+import type { Metadata } from "next";
 import {
   ProjectPage,
   ProjectSection,
   ProjectImage,
 } from "@/components/work/ProjectPage";
 import { OxfordCompassFlow } from "@/components/work/OxfordCompassFlow";
+
+export const metadata: Metadata = {
+  title: { absolute: "Oxford Compass case study: an events site that reached 4,100 Google clicks a month" },
+  description:
+    "How Oxford Compass, a what's-on site for Oxford and Oxfordshire, went from launch in May 2026 to 4,100 Google search clicks a month, and what I did on it.",
+  alternates: { canonical: "https://www.angusblomley.com/work/oxfordCompass" },
+  openGraph: {
+    title: "Oxford Compass case study: an events site that reached 4,100 Google clicks a month",
+    description:
+      "How Oxford Compass, a what's-on site for Oxford and Oxfordshire, went from launch in May 2026 to 4,100 Google search clicks a month, and what I did on it.",
+    url: "https://www.angusblomley.com/work/oxfordCompass",
+  },
+};
 
 export default function OxfordCompass() {
   return (

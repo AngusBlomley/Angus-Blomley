@@ -1,4 +1,5 @@
 /* eslint-disable react/no-unescaped-entities */
+import type { Metadata } from "next";
 import {
   ProjectPage,
   ProjectSection,
@@ -6,6 +7,19 @@ import {
 } from "@/components/work/ProjectPage";
 import { TrackerFlow } from "@/components/work/TrackerFlow";
 import { ImageCarousel } from "@/components/work/ImageCarousel";
+
+export const metadata: Metadata = {
+  title: { absolute: "Celestial object tracker: Raspberry Pi and Arduino university project" },
+  description:
+    "My final university project: an affordable device that tracks celestial objects in real time using stepper motors, an Arduino, a Raspberry Pi and a camera.",
+  alternates: { canonical: "https://www.angusblomley.com/work/fmp" },
+  openGraph: {
+    title: "Celestial object tracker: Raspberry Pi and Arduino university project",
+    description:
+      "My final university project: an affordable device that tracks celestial objects in real time using stepper motors, an Arduino, a Raspberry Pi and a camera.",
+    url: "https://www.angusblomley.com/work/fmp",
+  },
+};
 
 export default function FMP() {
   return (

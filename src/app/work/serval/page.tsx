@@ -1,4 +1,5 @@
 /* eslint-disable react/no-unescaped-entities */
+import type { Metadata } from "next";
 import {
   ProjectPage,
   ProjectSection,
@@ -7,6 +8,19 @@ import {
 } from "@/components/work/ProjectPage";
 import { SiOnnx, SiVite, SiWebassembly } from "react-icons/si";
 import { ServalFlow } from "@/components/work/ServalFlow";
+
+export const metadata: Metadata = {
+  title: { absolute: "Serval case study: a browser extension that counts language listening hours" },
+  description:
+    "Serval is my own product, a Chrome and Firefox extension that counts comprehensible input. I did the product, extension, website, analytics and store listings.",
+  alternates: { canonical: "https://www.angusblomley.com/work/serval" },
+  openGraph: {
+    title: "Serval case study: a browser extension that counts language listening hours",
+    description:
+      "Serval is my own product, a Chrome and Firefox extension that counts comprehensible input. I did the product, extension, website, analytics and store listings.",
+    url: "https://www.angusblomley.com/work/serval",
+  },
+};
 
 export default function Serval() {
   return (

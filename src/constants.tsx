@@ -33,7 +33,6 @@ export const projects = [
   { slug: "serval", title: "Serval", featured: true },
   { slug: "oxfordCompass", title: "Oxford Compass", featured: true },
   { slug: "vocabo", title: "Vocabo", featured: true },
-  { slug: "openfern", title: "Open Fern Studio", featured: true },
   { slug: "stringBox", title: "String Box", featured: false },
   { slug: "fmp", title: "Final Major Project", featured: false },
   { slug: "meetly", title: "Meetly", featured: false },

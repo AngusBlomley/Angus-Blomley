@@ -22,6 +22,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.angusblomley.com"),
   title: "Angus Blomley · AI Systems Engineer",
   description:
     "AI systems engineer building agent pipelines and full-stack products. TypeScript, React, Claude Code, MCP. Available for contract work.",
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
       "AI systems engineer building agent pipelines and full-stack products",
     url: "https://www.angusblomley.com",
     siteName: "Angus Blomley Portfolio",
-    locale: "en_US",
+    locale: "en_GB",
     type: "website",
   },
   twitter: {
@@ -79,7 +80,6 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
 
-        <link rel="canonical" href="https://www.angusblomley.com" />
         <link
           rel="preload"
           href="/fonts/HiraKakuPro-W3.otf"

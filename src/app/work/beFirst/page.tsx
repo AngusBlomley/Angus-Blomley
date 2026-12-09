@@ -1,6 +1,20 @@
 /* eslint-disable react/no-unescaped-entities */
+import type { Metadata } from "next";
 import Image from "next/image";
 import { BeFirstFlow } from "@/components/work/BeFirstFlow";
+
+export const metadata: Metadata = {
+  title: { absolute: "Advent Delights: 24 heritage videos for Be First" },
+  description:
+    "A video production project: 24 short films celebrating Barking's history, funded by The National Lottery Heritage Fund and managed by Be First.",
+  alternates: { canonical: "https://www.angusblomley.com/work/beFirst" },
+  openGraph: {
+    title: "Advent Delights: 24 heritage videos for Be First",
+    description:
+      "A video production project: 24 short films celebrating Barking's history, funded by The National Lottery Heritage Fund and managed by Be First.",
+    url: "https://www.angusblomley.com/work/beFirst",
+  },
+};
 
 const BeFirst = () => {
   return (

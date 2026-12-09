@@ -16,6 +16,10 @@ import { FieldAppPanel } from "@/components/work/FieldAppPanel";
 import { Timeline } from "@/components/home/Timeline";
 import { getChromeStoreStats } from "@/lib/chromeStoreStats";
 
+export const metadata = {
+  alternates: { canonical: "https://www.angusblomley.com" },
+};
+
 // Rebuilt at most once a day, so the Vocabo figures stay current.
 export const revalidate = 86400;
 
@@ -227,28 +231,6 @@ export default async function HomePage() {
               details, task checklists, risk assessments, timesheets, photos
               and customer sign-off, sent back to the office when the visit
               is done.
-            </ExperienceCard>
-
-            <ExperienceCard
-              title="Open Fern Studio"
-              role="Front End Developer · Contract"
-              dates="Feb 2024 - Apr 2024"
-              href="/work/openfern"
-              media={
-                <BrowserFrame>
-                  <Image
-                    alt="Open Fern Studio website"
-                    src="/images/work/openfern.png"
-                    width={1102}
-                    height={703}
-                    className="w-full aspect-video object-cover object-top"
-                  />
-                </BrowserFrame>
-              }
-            >
-              Created a responsive and SEO-optimized business website with
-              modern design and animations for a social media marketing
-              agency.
             </ExperienceCard>
           </Timeline>
 

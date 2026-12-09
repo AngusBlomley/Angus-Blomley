@@ -1,8 +1,22 @@
 /* eslint-disable react/no-unescaped-entities */
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FaMailBulk, FaChevronDown } from "react-icons/fa";
 import { Reveal } from "@/components/common/Reveal";
+
+export const metadata: Metadata = {
+  title: { absolute: "About Angus Blomley · Software developer in Bangor, Northern Ireland" },
+  description:
+    "Angus Blomley is a software developer in Bangor, Northern Ireland, with 2.5 years of React, Next.js and React Native work. Skills, experience and how to get in touch.",
+  alternates: { canonical: "https://www.angusblomley.com/aboutMe" },
+  openGraph: {
+    title: "About Angus Blomley · Software developer in Bangor, Northern Ireland",
+    description:
+      "Angus Blomley is a software developer in Bangor, Northern Ireland, with 2.5 years of React, Next.js and React Native work. Skills, experience and how to get in touch.",
+    url: "https://www.angusblomley.com/aboutMe",
+  },
+};
 
 interface Skill {
   name: string;

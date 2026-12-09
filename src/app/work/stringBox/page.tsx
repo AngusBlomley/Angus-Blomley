@@ -1,4 +1,5 @@
 /* eslint-disable react/no-unescaped-entities */
+import type { Metadata } from "next";
 import {
   ProjectPage,
   ProjectSection,
@@ -7,12 +8,25 @@ import {
 } from "@/components/work/ProjectPage";
 import { StringBoxFlow } from "@/components/work/StringBoxFlow";
 
+export const metadata: Metadata = {
+  title: { absolute: "StringBox case study: a booking website for a County Down racquet restringing business" },
+  description:
+    "The website I built for StringBox, a mail-in tennis racquet restringing service: online ordering, prices and string information, built with Next.js.",
+  alternates: { canonical: "https://www.angusblomley.com/work/stringBox" },
+  openGraph: {
+    title: "StringBox case study: a booking website for a County Down racquet restringing business",
+    description:
+      "The website I built for StringBox, a mail-in tennis racquet restringing service: online ordering, prices and string information, built with Next.js.",
+    url: "https://www.angusblomley.com/work/stringBox",
+  },
+};
+
 export default function StringBox() {
   return (
     <ProjectPage
       title="StringBox - Racket Ecommerce and Trade"
       links={[
-        { href: "http://string-box.vercel.app/", label: "Live Site", kind: "live" },
+        { href: "https://stringbox.co.uk", label: "Live Site", kind: "live" },
         { href: "https://github.com/AngusBlomley/string-box", label: "GitHub", kind: "github" },
       ]}
       media={<ProjectVideo src="/videos/stringBoxWeb.mp4" title="String Box demo" />}

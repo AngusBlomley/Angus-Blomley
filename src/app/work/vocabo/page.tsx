@@ -1,4 +1,5 @@
 /* eslint-disable react/no-unescaped-entities */
+import type { Metadata } from "next";
 import {
   ProjectPage,
   ProjectSection,
@@ -7,6 +8,19 @@ import {
 } from "@/components/work/ProjectPage";
 import { VocaboFlow } from "@/components/work/VocaboFlow";
 import { getChromeStoreStats } from "@/lib/chromeStoreStats";
+
+export const metadata: Metadata = {
+  title: { absolute: "Vocabo case study: a Chrome extension for language learners" },
+  description:
+    "How I built Vocabo, a Chrome extension for learning vocabulary in the browser, as its sole developer, and took its site from about 40 to 880 Google clicks a month.",
+  alternates: { canonical: "https://www.angusblomley.com/work/vocabo" },
+  openGraph: {
+    title: "Vocabo case study: a Chrome extension for language learners",
+    description:
+      "How I built Vocabo, a Chrome extension for learning vocabulary in the browser, as its sole developer, and took its site from about 40 to 880 Google clicks a month.",
+    url: "https://www.angusblomley.com/work/vocabo",
+  },
+};
 
 // Rebuilt at most once a day, so the Chrome Web Store figures stay current.
 export const revalidate = 86400;

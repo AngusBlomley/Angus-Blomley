@@ -13,7 +13,6 @@ The site covers my experience, selected work and how I work.
 - **Serval** - Browser extension that counts comprehensible input, with on-device language detection
 - **Oxford Compass** - Local events aggregator (Compute and Cultivate)
 - **Vocabo** - Chrome extension for vocabulary learning
-- **Open Fern Studio** - Business website for a social media marketing agency
 
 ## Tech Stack
 
