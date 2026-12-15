@@ -90,8 +90,8 @@ export default async function HomePage() {
                 Angus Blomley
               </h1>
               <p className="mb-7 max-w-md text-lg opacity-80">
-                I build AI systems that pair agents with specialised models,
-                and the full-stack products around them.
+                I build and manage AI agent pipelines that keep live products
+                running.
               </p>
               <Link
                 href="#contact"

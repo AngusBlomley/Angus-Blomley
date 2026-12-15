@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Angus Blomley · AI systems engineer",
     description:
-      "AI systems that pair agents with specialised models, and the full-stack products around them.",
+      "I build and manage AI agent pipelines that keep live products running.",
     url: "https://www.angusblomley.com",
     siteName: "Angus Blomley",
     locale: "en_GB",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Angus Blomley · AI systems engineer",
     description:
-      "AI systems that pair agents with specialised models, and the full-stack products around them.",
+      "I build and manage AI agent pipelines that keep live products running.",
   },
   robots: {
     index: true,
