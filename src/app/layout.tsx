@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, Inter } from "next/font/google";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
-import { AREAS, BUSINESS_NAME, PHONE_INTERNATIONAL, SITE_URL } from "@/lib/business";
+import { SITE_URL } from "@/lib/business";
 import "./styles/globals.css";
 
 const ibmPlexMono = IBM_Plex_Mono({
@@ -24,16 +24,16 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.angusblomley.com"),
-  title: "Angus Blomley · Software developer in Bangor, Co. Down",
+  title: "Angus Blomley · AI systems engineer",
   description:
-    "Software developer in Bangor, Co. Down, Northern Ireland. Websites and SEO for local businesses, and AI systems and full-stack products on contract.",
+    "AI systems engineer in Northern Ireland, building agent pipelines and the full-stack products around them. Open to full-time roles.",
   keywords:
-    "software developer Bangor, web design Bangor, SEO Northern Ireland, AI systems engineer, contract developer, TypeScript, React, Next.js, Claude Code, MCP",
+    "AI systems engineer, full-stack developer, Northern Ireland, TypeScript, React, Next.js, Claude Code, MCP",
   authors: [{ name: "Angus Blomley" }],
   openGraph: {
-    title: "Angus Blomley · Software developer in Bangor, Co. Down",
+    title: "Angus Blomley · AI systems engineer",
     description:
-      "Websites and SEO for local businesses, and AI systems and full-stack products on contract.",
+      "AI systems that pair agents with specialised models, and the full-stack products around them.",
     url: "https://www.angusblomley.com",
     siteName: "Angus Blomley",
     locale: "en_GB",
@@ -41,9 +41,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Angus Blomley · Software developer in Bangor, Co. Down",
+    title: "Angus Blomley · AI systems engineer",
     description:
-      "Websites and SEO for local businesses, and AI systems and full-stack products on contract.",
+      "AI systems that pair agents with specialised models, and the full-stack products around them.",
   },
   robots: {
     index: true,
@@ -58,40 +58,19 @@ export const metadata: Metadata = {
   },
 };
 
-/**
- * The business, described once for every page in the format search engines read.
- * ProfessionalService is schema.org's kind of LocalBusiness for work like this.
- * The name and phone number must match the Google Business Profile exactly.
- * No street address: the work is done at the client's premises.
- */
-const businessData = {
+/** Who the site is about, in the format search engines read. */
+const personData = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "@id": `${SITE_URL}/#business`,
-  name: BUSINESS_NAME,
-  description:
-    "Websites and search engine optimisation for local businesses in Bangor, Co. Down and Belfast, and contract software development.",
+  "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
+  name: "Angus Blomley",
+  jobTitle: "AI Systems Engineer",
   url: SITE_URL,
-  telephone: PHONE_INTERNATIONAL,
-  image: `${SITE_URL}/images/logo/ab-logo-light.png`,
-  logo: `${SITE_URL}/images/logo/ab-logo-light.png`,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Bangor",
-    addressRegion: "County Down",
-    addressCountry: "GB",
-  },
-  areaServed: AREAS.map((name) => ({ "@type": "City", name })),
-  knowsAbout: ["Web design", "Search engine optimisation", "Local SEO", "Software development"],
-  founder: {
-    "@type": "Person",
-    name: "Angus Blomley",
-    url: `${SITE_URL}/aboutMe`,
-    sameAs: [
-      "https://www.linkedin.com/in/angus-blomley-82b45a177/",
-      "https://github.com/AngusBlomley",
-    ],
-  },
+  image: `${SITE_URL}/images/about/portrait.jpeg`,
+  sameAs: [
+    "https://www.linkedin.com/in/angus-blomley-82b45a177/",
+    "https://github.com/AngusBlomley",
+  ],
 };
 
 export default function RootLayout({
@@ -135,7 +114,7 @@ export default function RootLayout({
         <meta charSet="utf-8" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessData) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personData) }}
         />
       </head>
       <body className={inter.className}>

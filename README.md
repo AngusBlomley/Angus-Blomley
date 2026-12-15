@@ -10,9 +10,9 @@ The site covers my experience, selected work and how I work.
 
 ## Featured Work
 
-- **Serval** - Browser extension that counts comprehensible input, with on-device language detection
 - **Oxford Compass** - Local events aggregator (Compute and Cultivate)
 - **Vocabo** - Chrome extension for vocabulary learning
+- **Serval** - Side project: browser extension that counts comprehensible input, with on-device language detection
 
 ## Tech Stack
 

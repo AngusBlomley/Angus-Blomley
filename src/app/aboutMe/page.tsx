@@ -6,14 +6,14 @@ import { FaMailBulk, FaChevronDown } from "react-icons/fa";
 import { Reveal } from "@/components/common/Reveal";
 
 export const metadata: Metadata = {
-  title: { absolute: "About Angus Blomley · Software developer in Bangor, Co. Down" },
+  title: { absolute: "About Angus Blomley · AI systems engineer" },
   description:
-    "Angus Blomley is a software developer in Bangor, Co. Down, with 2.5 years of React, Next.js and React Native work. Skills, experience and how to get in touch.",
+    "Angus Blomley is an AI systems engineer in Northern Ireland, with 2.5 years of React, Next.js and React Native work. Skills, experience and how to get in touch.",
   alternates: { canonical: "https://www.angusblomley.com/aboutMe" },
   openGraph: {
-    title: "About Angus Blomley · Software developer in Bangor, Co. Down",
+    title: "About Angus Blomley · AI systems engineer",
     description:
-      "Angus Blomley is a software developer in Bangor, Co. Down, with 2.5 years of React, Next.js and React Native work. Skills, experience and how to get in touch.",
+      "Angus Blomley is an AI systems engineer in Northern Ireland, with 2.5 years of React, Next.js and React Native work. Skills, experience and how to get in touch.",
     url: "https://www.angusblomley.com/aboutMe",
   },
 };
@@ -147,7 +147,7 @@ export default function AboutMe() {
             well. Over the past year that has meant an events platform that
             collects from hundreds of websites, and my own browser extension
             that identifies spoken language on the device. I'm based in
-            Northern Ireland and available for contract work.
+            Northern Ireland and looking for a full-time role.
           </p>
         </div>
 

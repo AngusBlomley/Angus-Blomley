@@ -16,7 +16,7 @@ import type { SectionConstant } from "../../constants";
 
 function Header(): JSX.Element {
   const { isDarkMode, toggleTheme } = useTheme();
-  // Which half of the site this page belongs to decides the menu.
+  // Which part of the site this page belongs to decides the menu.
   const area = siteAreaFor(usePathname());
   const sections = menus[area];
   const [menuVisible, setMenuVisible] = useState<boolean>(false);
@@ -125,7 +125,7 @@ function Header(): JSX.Element {
                 </div>
               );
             })}
-            {area !== "contract" && (
+            {area === "local" && (
             <a
               href={PHONE_LINK}
               className="inline-flex items-center gap-2 bg-inherit opacity-75 p-1 px-3 no-underline hover:opacity-100 hover:bg-white/10 dark:hover:bg-white/20 rounded-md whitespace-nowrap"
@@ -136,7 +136,7 @@ function Header(): JSX.Element {
             </a>
             )}
             <div className="flex items-center">
-              {area !== "local" && (
+              {area === "main" && (
                 <>
               <a
                 href="https://github.com/AngusBlomley"
@@ -173,7 +173,7 @@ function Header(): JSX.Element {
           </nav>
 
           <div className="lg:hidden flex items-center gap-4">
-            {area !== "contract" && (
+            {area === "local" && (
             <a
               href={PHONE_LINK}
               className="inline-flex items-center gap-2 text-sm opacity-75 hover:opacity-100 no-underline whitespace-nowrap"

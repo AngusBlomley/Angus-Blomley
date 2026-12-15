@@ -19,6 +19,7 @@ export function BrowserFrame({ children }: { children: ReactNode }) {
  * the line, then the write-up with its media beside it.
  */
 export function ExperienceCard({
+  id,
   title,
   role,
   dates,
@@ -26,6 +27,8 @@ export function ExperienceCard({
   media,
   children,
 }: {
+  /** Lets other links jump to this entry. */
+  id?: string;
   title: string;
   role: string;
   dates: string;
@@ -35,7 +38,7 @@ export function ExperienceCard({
   children: ReactNode;
 }) {
   return (
-    <li className="relative pl-10 lg:pl-16">
+    <li id={id} className="relative scroll-mt-28 pl-10 lg:pl-16">
       <span
         data-timeline-dot
         aria-hidden="true"

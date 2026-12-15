@@ -46,11 +46,11 @@ function LocalFooter(): JSX.Element {
 }
 
 /** For companies hiring a developer: profiles and a way to get in touch. */
-function ContractFooter(): JSX.Element {
+function MainFooter(): JSX.Element {
   return (
     <>
     <p className={rowClass}>
-      <Link href="/contract#contact" className={linkClass}>
+      <Link href="/#contact" className={linkClass}>
         Send a message
       </Link>
     </p>
@@ -78,25 +78,6 @@ function ContractFooter(): JSX.Element {
   );
 }
 
-/** The home page points to both halves and nothing else. */
-function HomeFooter(): JSX.Element {
-  return (
-    <>
-    <p className={rowClass}>
-      <Phone />
-    </p>
-    <p className={rowClass}>
-      <Link href="/websites" className={linkClass}>
-        Web design for local businesses
-      </Link>
-      <Link href="/contract" className={linkClass}>
-        Contract work
-      </Link>
-    </p>
-    </>
-  );
-}
-
 function Footer(): JSX.Element {
   const area = siteAreaFor(usePathname());
 
@@ -105,27 +86,10 @@ function Footer(): JSX.Element {
       <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
       {area === "local" && <LocalFooter />}
-      {area === "contract" && <ContractFooter />}
-      {area === "home" && <HomeFooter />}
+      {area === "main" && <MainFooter />}
         </div>
       <p id="license" className="text-xs opacity-60">
         &copy; {new Date().getFullYear()} Angus Blomley · Bangor, Co. Down
-        {area === "local" && (
-          <>
-            {" · "}
-            <Link href="/contract" className={linkClass}>
-              Hiring a developer?
-            </Link>
-          </>
-        )}
-        {area === "contract" && (
-          <>
-            {" · "}
-            <Link href="/websites" className={linkClass}>
-              Websites for local businesses
-            </Link>
-          </>
-        )}
       </p>
       </div>
     </footer>

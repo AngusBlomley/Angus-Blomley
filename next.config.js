@@ -12,6 +12,9 @@ const nextConfig = {
     return [
       { source: "/work/meetly", destination: "/", permanent: true },
       { source: "/work/openfern", destination: "/", permanent: true },
+      { source: "/contract", destination: "/", permanent: true },
+      // The local web design pages are hidden for now. Temporary, so they can come back.
+      { source: "/websites/:path*", destination: "/", permanent: false },
     ]
   },
   async headers() {
