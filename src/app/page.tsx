@@ -13,7 +13,7 @@ import { ScrollTopButton } from "@/components/common/ScrollTopButton";
 import { VocaboMiniWebsite } from "@/components/work/VocaboMiniWebsite";
 import { FieldAppPanel } from "@/components/work/FieldAppPanel";
 import { Timeline } from "@/components/home/Timeline";
-import { getChromeStoreStats } from "@/lib/chromeStoreStats";
+import { getChromeStoreStats, type ChromeStoreStats } from "@/lib/chromeStoreStats";
 
 const PAGE_URL = "https://www.angusblomley.com";
 const TITLE = "Angus Blomley · AI systems engineer";
@@ -31,7 +31,7 @@ export const metadata = {
 export const revalidate = 86400;
 
 // The strongest recent work, named in the first screen. Strongest first.
-const recentWork = [
+const recentWork = (stats: ChromeStoreStats) => [
   {
     title: "Oxford Compass",
     href: "/work/oxfordCompass",
@@ -40,7 +40,7 @@ const recentWork = [
   {
     title: "Vocabo",
     href: "/work/vocabo",
-    text: "Chrome extension for language learners, as sole developer",
+    text: `Chrome extension I built as sole developer, with ${stats.users.toLocaleString("en-GB")} weekly users and a ${stats.rating.toFixed(1)}★ rating`,
   },
   {
     title: "Field engineering app",
@@ -104,7 +104,7 @@ export default async function HomePage() {
                 Recent work
               </h2>
               <ul className="mb-8 space-y-3 list-none">
-                {recentWork.map((item) => (
+                {recentWork(stats).map((item) => (
                   <li key={item.title}>
                     <Link
                       href={item.href}
